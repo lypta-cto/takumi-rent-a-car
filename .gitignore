@@ -1,0 +1,13 @@
+# build / deps
+app/node_modules/
+app/.nuxt/
+app/.output/
+app/.data/
+.DS_Store
+# working artefacts (screenshots, review runs, tool state)
+.review/
+screens/
+.impeccable/
+.taste-skill/
+# third-party reference screenshots stay local (only notes + extracted tokens are versioned)
+references/**/*.png

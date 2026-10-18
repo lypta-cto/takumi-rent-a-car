@@ -1,0 +1,21 @@
+{
+  "defaultLocale": "sr",
+  "strategy": "prefix_except_default",
+  "customRoutes": "meta",
+  "locales": [
+    {
+      "code": "sr",
+      "language": "sr-Latn-RS",
+      "name": "SR",
+      "file": "sr.json"
+    },
+    {
+      "code": "en",
+      "language": "en",
+      "name": "EN",
+      "file": "en.json"
+    }
+  ],
+  "detectBrowserLanguage": false,
+  "baseUrl": "https://takumi.rs"
+}
