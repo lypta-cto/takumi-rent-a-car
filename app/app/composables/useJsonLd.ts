@@ -49,7 +49,7 @@ export function businessJsonLd(lang: 'sr' | 'en', description: string) {
     'name': site.name,
     'url': absoluteUrl(lang === 'en' ? '/en' : '/'),
     'description': description,
-    'logo': absoluteUrl('/icon-512.png'),
+    'logo': absoluteUrl('/logo/takumi-badge.jpg'),
     'image': absoluteUrl(site.ogImage),
     'foundingDate': '2016',
     'brand': ['Toyota', 'Mazda', 'Honda', 'Lexus'].map(name => ({ '@type': 'Brand', name })),

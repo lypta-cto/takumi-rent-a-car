@@ -1,14 +1,17 @@
 <script setup lang="ts">
-// Text logo: a square mark (a "T" whose stem ends in a tick — the signed inspection) + wordmark.
-withDefaults(defineProps<{ inverse?: boolean }>(), { inverse: false })
+// Client's logo (wordmark from the Takumi badge, background removed). Silver + gold on transparent,
+// so it is only placed on dark grounds (header frame, footer). The parent link carries the accessible name.
+const props = withDefaults(defineProps<{ inverse?: boolean, size?: 'md' | 'lg' }>(), { inverse: true, size: 'md' })
 </script>
 
 <template>
-  <span class="inline-flex items-center gap-2.5">
-    <svg viewBox="0 0 28 28" class="size-7 shrink-0" aria-hidden="true">
-      <rect width="28" height="28" rx="8" :fill="inverse ? 'var(--ground)' : 'var(--ink)'" />
-      <path d="M8 9.5h12M14 9.5v8.5l3 3" fill="none" :stroke="inverse ? 'var(--ink)' : 'var(--ground)'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>
-    <span class="text-[1.1875rem] font-medium tracking-[-0.03em]">Takumi</span>
-  </span>
+  <img
+    src="/logo/takumi-wordmark.webp"
+    alt="Takumi Rent a Car"
+    width="601" height="240"
+    decoding="async"
+    class="block w-auto select-none"
+    :class="props.size === 'lg' ? 'h-16 sm:h-[72px]' : 'h-12 sm:h-14'"
+    draggable="false"
+  >
 </template>

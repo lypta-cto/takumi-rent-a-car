@@ -7,7 +7,7 @@ const link = 'inline-flex min-h-11 items-center transition-colors duration-[var(
   <footer class="frame on-field mb-2 mt-[var(--section)] bg-field text-on-field">
     <div class="grid gap-12 p-[clamp(24px,4vw,56px)] lg:grid-cols-12">
       <div class="lg:col-span-4">
-        <NuxtLink :to="lp('index')" :aria-label="c.nav.home" class="inline-flex min-h-11 items-center"><Logo inverse /></NuxtLink>
+        <NuxtLink :to="lp('index')" :aria-label="c.nav.home" class="inline-flex min-h-11 items-center"><Logo size="lg" /></NuxtLink>
         <p class="mt-4 max-w-[34ch] text-[0.9375rem] text-muted-on-field">{{ c.footer.text }}</p>
         <ul class="mt-6 grid gap-2.5 text-[0.8125rem]">
           <li v-for="b in c.footer.badges" :key="b" class="inline-flex items-center gap-2.5">

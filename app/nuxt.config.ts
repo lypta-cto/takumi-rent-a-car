@@ -31,7 +31,7 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'sr-Latn-RS' },
       link: [
         { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
-        { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+        { rel: 'icon', href: '/favicon-48.png', type: 'image/png', sizes: '48x48' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
         { rel: 'manifest', href: '/site.webmanifest' },
       ],
