@@ -1,17 +1,13 @@
 <script setup lang="ts">
-// Client's logo (wordmark from the Takumi badge, background removed). Silver + gold on transparent,
-// so it is only placed on dark grounds (header frame, footer). The parent link carries the accessible name.
-const props = withDefaults(defineProps<{ inverse?: boolean, size?: 'md' | 'lg' }>(), { inverse: true, size: 'md' })
+// Client's logo (wordmark from the Takumi badge, background removed). Two tones:
+// dark = ink chrome + gold band for white grounds (header, footer bar); light = original silver for dark grounds.
+// The parent link carries the accessible name.
+const props = withDefaults(defineProps<{ tone?: 'dark' | 'light', size?: 'sm' | 'md' | 'lg' }>(), { tone: 'dark', size: 'md' })
+const src = computed(() => (props.tone === 'dark' ? '/logo/takumi-wordmark-dark.webp' : '/logo/takumi-wordmark.webp'))
+const h = { sm: 'h-9', md: 'h-11 sm:h-12', lg: 'h-14 sm:h-16' }
 </script>
 
 <template>
-  <img
-    src="/logo/takumi-wordmark.webp"
-    alt="Takumi Rent a Car"
-    width="601" height="240"
-    decoding="async"
-    class="block w-auto select-none"
-    :class="props.size === 'lg' ? 'h-16 sm:h-[72px]' : 'h-12 sm:h-14'"
-    draggable="false"
-  >
+  <img :src="src" alt="" width="601" height="240" decoding="async"
+    class="block w-auto select-none" :class="h[props.size]" draggable="false">
 </template>

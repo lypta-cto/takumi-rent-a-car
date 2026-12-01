@@ -1,5 +1,5 @@
 ---
-version: 2
+version: 3
 name: Takumi — rent a car Beograd
 description: Fotografijom vođen prezentacioni sajt po strukturi Horizone (Framer). Beli prostor, izrezana vozila na svetlo sivoj, jedno pismo (Archivo: Expanded za naslove, normalna širina za tekst), crne pill akcije, zaobljeni okviri. Takumi identitet nose Beograd/aerodrom na fotografijama i interaktivni pregled od 40 tačaka.
 
@@ -39,7 +39,20 @@ motion:
   reveal: opacity + translateY(12px), 560ms cubic-bezier(.22,1,.36,1)
 ---
 
-# Takumi — pravila
+# Takumi — v3 (decembar 2026): raspored po bydrive (Framer) šablonu
+
+Luka je tražio 1:1 rekreaciju https://bydrive.framer.website/landing-page-rent-modern-v.2 sa Takumi slikama
+(snimci u references/bydrive/). Preuzeta je struktura i ritam, ne tekst, logo ni fotografije:
+beli header (logo · centrirani bold linkovi · pretraga + meni), hero sa fotografijom i belim prelivom
+odozgo + crni naslov + kartica pretrage, red sivih modela, 3×2 foto kartice modela, 3 visoke kartice sa
+staklenim tekstom, kartice pitanja u formatu recenzija (bez izmišljenih recenzija), 3 vodiča, mapa
+(učitava se tek na klik — GDPR) + kontakt kartice, CTA sa lukom, sivi footer red.
+Tipografija: Archivo normalne širine, naslovi 800 (Inter iz šablona je zabranjen), sekundarni tekst #5E7179,
+dugmad i kartice 10–12px radius. Fotografije modela/heroja su kompozicije (izrez Takumi vozila na
+zamućenoj sceni iz Beograda) — `public/images/comp/`, generator: scratchpad make.py; zameniti pravim
+fotografijama klijenta.
+
+# Takumi — pravila (v2, delimično zamenjeno gore)
 
 - Fotografija nosi sajt: hero (Beograd u sumrak), aerodrom, grad, put. Vozila uvek izrezana, okrenuta
   levo, isti kadar, na `surface`.

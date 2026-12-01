@@ -1,10 +1,10 @@
 /* Takumi v2 — values from ../DESIGN.md */
 :root {
   --ground: #FFFFFF;
-  --surface: #F3F3F2;
+  --surface: #F2F2F2;
   --ink: #111111;
-  --ink-muted: #62656A;
-  --line: #E4E4E2;
+  --ink-muted: #5E7179;          /* blue-grey secondary text (bydrive), 4.9:1 on white */
+  --line: #E2E4E7;
   --accent: #111111;
   --on-accent: #FFFFFF;
   --field: #111111;
@@ -27,34 +27,34 @@
   --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --font-text: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-text);
-  --font-stretch-display: 125%;  /* Archivo Expanded: h1, h2 at step-3+, .wide figures */
+  --font-stretch-display: 100%;  /* v3 (bydrive layout): normal width, heavy weight */
   --font-stretch-text: 100%;     /* everything else, incl. step-0..2 headings */
-  --font-weight-display: 400;    /* h1, h2, big numbers */
+  --font-weight-display: 800;    /* h1, h2 — Archivo ExtraBold */
   --font-weight-text: 400;       /* body, h3 */
-  --font-weight-strong: 500;     /* card titles, buttons, prices */
-  --tracking-display: -0.012em;  /* Expanded — wide faces need almost no negative tracking */
+  --font-weight-strong: 700;     /* card titles, buttons, nav */
+  --tracking-display: -0.022em;
   --tracking-title: -0.01em;     /* step-1 / step-2, normal width */
   --tracking-text: 0em;          /* body and UI */
   --tracking-caps: 0.06em;       /* label-caps */
-  --leading-display: 1.06;
+  --leading-display: 1.18;
   --leading-title: 1.2;
   --leading-text: 1.55;
   --step--1: 0.8125rem;                                  /* 13 — UI, meta */
   --step-0: clamp(0.9375rem, 0.92rem + 0.1vw, 1rem);     /* 15–16 — body */
   --step-1: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);  /* 17–19 — card title */
   --step-2: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);    /* 22–28 */
-  --step-3: clamp(1.5rem, 1.2rem + 1.3vw, 2.375rem);     /* 24–38 — section (Expanded) */
+  --step-3: clamp(1.75rem, 1.45rem + 1.2vw, 2.25rem);    /* 28–36 — section title */
   --step-4: clamp(1.875rem, 1.35rem + 2.4vw, 3.5rem);    /* 30–56 (Expanded) */
-  --step-5: clamp(1.75rem, 0.73rem + 4.19vw, 4.5rem);    /* 28–72 — hero (Expanded; 28 keeps the h1 at two lines on 390) */
+  --step-5: clamp(2.25rem, 1.4rem + 3.4vw, 3.75rem);     /* 36–60 — hero */
 
   --gutter: clamp(16px, 3vw, 40px);
   --section: clamp(80px, 9vw, 136px);
   --measure: 60ch;
   --max: 1360px;
 
-  --radius-s: 10px;
-  --radius-m: 14px;
-  --radius-l: 20px;
+  --radius-s: 10px;   /* buttons, search */
+  --radius-m: 12px;   /* cards */
+  --radius-l: 12px;
   --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.06);
   --shadow-2: 0 1px 3px rgba(0, 0, 0, 0.18), 0 24px 48px -28px rgba(0, 0, 0, 0.45);
 
