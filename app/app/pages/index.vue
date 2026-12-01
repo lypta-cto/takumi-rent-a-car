@@ -122,7 +122,7 @@ const openFaq = ref<number | null>(0)
             </div>
           </div>
           <div class="absolute bottom-[6%] right-0 flex items-center gap-3 rounded-[var(--radius-m)] bg-surface p-4 pr-5 text-ink shadow-[var(--shadow-2)] sm:right-[-4%]">
-            <span class="flex size-11 items-center justify-center rounded-[10px] bg-accent-soft text-accent-ink"><Icon name="seal-check" class="size-6" /></span>
+            <span class="flex size-11 items-center justify-center rounded-[10px] bg-accent-soft text-accent-ink"><Icon name="whatsapp-logo" class="size-6" /></span>
             <span class="leading-tight"><span class="block font-semibold">{{ c.home.whyBadge }}</span><span class="text-[0.8125rem] text-ink-muted">{{ c.home.whyBadgeText }}</span></span>
           </div>
         </div>

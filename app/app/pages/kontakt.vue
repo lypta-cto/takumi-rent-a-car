@@ -6,8 +6,8 @@ const { c, lang, waLink, contact } = useSite()
 usePageSeo({ title: c.value.contact.title, description: c.value.contact.text })
 
 const cards = computed<{ k: string, v: string, sub: string, href: string, i: IconName, dark: boolean }[]>(() => [
-  { k: c.value.contact.whatsapp, v: contact.phone, sub: c.value.contact.whatsappText, href: waLink(c.value.search.hello), i: 'whatsapp-logo', dark: true },
-  { k: c.value.contact.phone, v: contact.phone, sub: c.value.contact.phoneText, href: `tel:${contact.phone.replace(/\s/g, '')}`, i: 'phone', dark: false },
+  { k: c.value.contact.whatsapp, v: contact.phone, sub: c.value.contact.bothApps, href: waLink(c.value.search.hello), i: 'whatsapp-logo', dark: true },
+  { k: c.value.contact.phone, v: contact.phone2, sub: c.value.contact.bothApps, href: `tel:${contact.phone2.replace(/\s/g, '')}`, i: 'phone', dark: false },
   { k: c.value.contact.email, v: contact.email, sub: c.value.contact.emailText, href: `mailto:${contact.email}`, i: 'envelope-simple', dark: false },
 ])
 </script>
@@ -32,7 +32,7 @@ const cards = computed<{ k: string, v: string, sub: string, href: string, i: Ico
               </span>
             </div>
             <span class="mt-8 block text-[0.8125rem] font-semibold uppercase tracking-[var(--tracking-caps)]" :class="k.dark ? 'text-accent' : 'text-accent-ink'">{{ k.k }}</span>
-            <span class="mt-1 block whitespace-nowrap font-[family-name:var(--font-display)] text-step-1 font-bold leading-tight tnum min-[380px]:text-step-2"><span class="tbd" :data-tbd="c.tbd">{{ k.v }}</span></span>
+            <span class="mt-1 block whitespace-nowrap font-[family-name:var(--font-display)] text-step-1 font-bold leading-tight tnum min-[380px]:text-step-2"><span :class="k.i === 'envelope-simple' ? 'tbd' : ''" :data-tbd="k.i === 'envelope-simple' ? c.tbd : undefined">{{ k.v }}</span></span>
             <span class="mt-1.5 block text-[0.875rem]" :class="k.dark ? 'text-muted-on-field' : 'text-ink-muted'">{{ k.sub }}</span>
           </a>
         </li>

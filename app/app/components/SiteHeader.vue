@@ -67,7 +67,7 @@ const tel = computed(() => `tel:${contact.phone.replace(/\s/g, '')}`)
       <div class="flex items-center gap-1.5 sm:gap-2">
         <a :href="tel" class="hidden min-h-11 items-center gap-2 px-2 text-[0.9375rem] font-medium xl:inline-flex">
           <Icon name="phone" class="size-5 text-accent" />
-          <span class="tnum tbd" :data-tbd="c.tbd">{{ contact.phone }}</span>
+          <span class="tnum">{{ contact.phone }}</span>
         </a>
         <LangSwitch class="hidden sm:flex" />
         <a :href="waLink(c.search.hello)" class="btn btn-accent hidden min-h-11 px-4 text-[0.875rem] sm:inline-flex">
@@ -100,7 +100,7 @@ const tel = computed(() => `tel:${contact.phone.replace(/\s/g, '')}`)
             <Icon name="arrow-right" class="size-5 opacity-60" />
           </NuxtLink>
           <a :href="tel" class="mt-5 inline-flex min-h-11 items-center gap-2 text-step-0">
-            <Icon name="phone" class="size-5 text-accent" /><span class="tnum tbd" :data-tbd="c.tbd">{{ contact.phone }}</span>
+            <Icon name="phone" class="size-5 text-accent" /><span class="tnum">{{ contact.phone }}</span>
           </a>
           <div class="mt-4 flex items-center justify-between gap-3">
             <LangSwitch class="-ml-2.5" />

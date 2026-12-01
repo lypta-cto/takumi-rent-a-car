@@ -1,24 +1,24 @@
-/* Takumi v3 — "Asfalt i mesing" (decembar 2026). Values from ../DESIGN.md.
-   Graphite + warm paper + the brass of the client's logo; Instrument Sans. */
+/* Takumi v3.1 — "Teget i zlato" (decembar 2026). Values from ../DESIGN.md.
+   Navy from the business card + warm paper + the gold of the logo; Instrument Sans. */
 :root {
   --ground: #F4F2EC;             /* warm paper */
   --surface: #FFFFFF;            /* cards */
-  --ink: #16181B;
-  --ink-muted: #5B5F66;          /* 5.6:1 on ground */
-  --line: #E2DFD6;
+  --ink: #111A2E;                /* navy-black */
+  --ink-muted: #556078;          /* 5.6:1 on ground */
+  --line: #E0DED6;
   --accent: #C9A04A;             /* brass from the logo — fills only, ink text on it */
-  --on-accent: #16181B;
+  --on-accent: #0F1C36;
   --accent-ink: #84631C;         /* brass as text on light grounds, 4.9:1 */
   --accent-soft: #F1E6CB;        /* icon tiles, highlights */
-  --field: #16181B;              /* graphite sections, footer */
+  --field: #0F1C36;              /* navy sections, footer (teget) */
   --on-field: #F2EFE7;
-  --field-2: #202327;            /* cards on graphite */
+  --field-2: #18294A;            /* cards on navy */
   --on-field-2: #F2EFE7;
   --line-on-field: rgba(255, 255, 255, 0.10);
-  --muted-on-field: #A2A6AC;
-  --field-line: #8C8F94;         /* form field underline, ≥3:1 */
+  --muted-on-field: #A3AEC2;     /* 7.6:1 on field */
+  --field-line: #8A93A6;         /* form field underline, ≥3:1 */
   --on-photo: #FFFFFF;
-  --wash: #0B0C0E;
+  --wash: #070E1C;
 
   --info: #2F5DA8;
   --success: #2B7A55;
@@ -56,8 +56,8 @@
   --radius-s: 10px;
   --radius-m: 16px;
   --radius-l: 22px;
-  --shadow-1: 0 1px 2px rgba(22, 24, 27, 0.06), 0 2px 8px -2px rgba(22, 24, 27, 0.06);
-  --shadow-2: 0 2px 4px rgba(22, 24, 27, 0.06), 0 24px 48px -24px rgba(22, 24, 27, 0.28);
+  --shadow-1: 0 1px 2px rgba(15, 28, 54, 0.06), 0 2px 8px -2px rgba(15, 28, 54, 0.08);
+  --shadow-2: 0 2px 4px rgba(15, 28, 54, 0.06), 0 24px 48px -24px rgba(15, 28, 54, 0.32);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);

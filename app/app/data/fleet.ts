@@ -59,60 +59,11 @@ const rows: Car[] = [
 ]
 export const fleet: Car[] = rows.map(r => ({ ...r, priceFrom: r.rates ? Math.min(...r.rates) : undefined }))
 
-export const checklist: { group: { sr: string, en: string }, items: { sr: string, en: string }[] }[] = [
-  { group: { sr: 'Spolja', en: 'Exterior' }, items: [
-    { sr: 'Karoserija — foto-zapis sa svih strana', en: 'Bodywork — photo record from every side' },
-    { sr: 'Vetrobran i stakla bez pukotina', en: 'Windscreen and windows free of cracks' },
-    { sr: 'Farovi, štop i pokazivači', en: 'Headlights, brake lights and indicators' },
-    { sr: 'Brisači i tečnost za stakla', en: 'Wipers and washer fluid' },
-    { sr: 'Dubina šare guma min. 4 mm', en: 'Tyre tread depth min. 4 mm' },
-    { sr: 'Pritisak u gumama', en: 'Tyre pressure' },
-    { sr: 'Felne bez oštećenja', en: 'Wheels free of damage' },
-    { sr: 'Rezervni točak ili set za krpljenje', en: 'Spare wheel or repair kit' },
-    { sr: 'Tablice i nalepnice', en: 'Plates and stickers' },
-    { sr: 'Spoljašnje pranje', en: 'Exterior wash' },
-  ] },
-  { group: { sr: 'Unutra', en: 'Interior' }, items: [
-    { sr: 'Dubinsko čišćenje i dezinfekcija', en: 'Deep clean and disinfection' },
-    { sr: 'Sedišta i sigurnosni pojasevi', en: 'Seats and seat belts' },
-    { sr: 'Klima i grejanje', en: 'Air conditioning and heating' },
-    { sr: 'Multimedija, Bluetooth, CarPlay / Android Auto', en: 'Infotainment, Bluetooth, CarPlay / Android Auto' },
-    { sr: 'USB punjači', en: 'USB chargers' },
-    { sr: 'Retrovizori i podešavanja', en: 'Mirrors and adjustments' },
-    { sr: 'Prtljažnik prazan i čist', en: 'Boot empty and clean' },
-    { sr: 'Nepušačko vozilo — bez mirisa', en: 'Non-smoking car — no odour' },
-    { sr: 'Prsluk, trougao, prva pomoć', en: 'Vest, triangle, first-aid kit' },
-    { sr: 'Aparat za gašenje požara', en: 'Fire extinguisher' },
-  ] },
-  { group: { sr: 'Tehnika', en: 'Mechanical' }, items: [
-    { sr: 'Nivo ulja', en: 'Oil level' },
-    { sr: 'Rashladna tečnost', en: 'Coolant' },
-    { sr: 'Kočiona tečnost', en: 'Brake fluid' },
-    { sr: 'Kočnice — test', en: 'Brakes — test' },
-    { sr: 'Akumulator / hibridni sistem', en: 'Battery / hybrid system' },
-    { sr: 'Bez upozorenja na instrument tabli', en: 'No warning lights on the dashboard' },
-    { sr: 'Servisni interval u roku', en: 'Service interval up to date' },
-    { sr: 'Kamera i senzori za parkiranje', en: 'Camera and parking sensors' },
-    { sr: 'Probna vožnja', en: 'Test drive' },
-    { sr: 'Pun rezervoar / baterija', en: 'Full tank / battery' },
-  ] },
-  { group: { sr: 'Dokumenti', en: 'Documents' }, items: [
-    { sr: 'Saobraćajna dozvola', en: 'Registration certificate' },
-    { sr: 'Polisa osiguranja', en: 'Insurance policy' },
-    { sr: 'Zeleni karton', en: 'Green card' },
-    { sr: 'Ugovor o najmu', en: 'Rental agreement' },
-    { sr: 'Zapisnik stanja sa fotografijama', en: 'Condition report with photos' },
-    { sr: 'Kilometraža upisana', en: 'Mileage recorded' },
-    { sr: 'Nivo goriva upisan', en: 'Fuel level recorded' },
-    { sr: 'Broj za pomoć 0–24 u vozilu', en: '24/7 assistance number in the car' },
-    { sr: 'Uputstvo za vozilo', en: 'Vehicle manual' },
-    { sr: 'Potpis tehničara i klijenta', en: 'Technician’s and customer’s signature' },
-  ] },
-]
-
 export const contact = {
-  phone: '+381 6X XXX XXXX', // [[potvrditi]]
-  whatsapp: '3816XXXXXXXX', // [[potvrditi]] — broj za wa.me, bez + i razmaka
+  // Sa vizit karte: oba broja su i na WhatsApp-u i Viber-u.
+  phone: '+381 67 7742 552',
+  phone2: '+381 67 773 5237',
+  whatsapp: '381677742552', // broj za wa.me / viber, bez + i razmaka
   email: 'info@takumi.rs', // [[potvrditi]]
   address: 'Bulevar …, Novi Beograd', // [[potvrditi]]
   hours: { sr: 'pon–sub 8–20', en: 'Mon–Sat 8am–8pm' }, // [[potvrditi]]

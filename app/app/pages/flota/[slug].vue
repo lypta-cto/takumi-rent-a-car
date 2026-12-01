@@ -135,11 +135,6 @@ onBeforeUnmount(() => {
                 </div>
               </div>
             </dl>
-            <NuxtLink :to="lp('kako-funkcionise')" class="group mt-5 inline-flex min-h-11 flex-wrap items-center gap-x-2 border-t border-line pt-4 text-[0.9375rem]">
-              <Icon name="seal-check" class="size-5 shrink-0 text-accent-ink" />
-              <span class="font-medium">{{ c.car.inspected }}</span>
-              <span class="inline-flex items-center gap-1 text-accent-ink underline decoration-accent/50 underline-offset-4 group-hover:decoration-accent-ink">{{ c.car.inspectedLink }}<Icon name="arrow-right" class="size-3.5" /></span>
-            </NuxtLink>
           </section>
 
           <!-- Equipment + included -->

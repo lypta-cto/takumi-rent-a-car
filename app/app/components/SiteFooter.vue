@@ -18,7 +18,7 @@ const head = 'mb-3 border-b border-line-on-field pb-3 font-[family-name:var(--fo
         <p class="mt-4 max-w-[34ch] text-[0.9375rem] leading-relaxed text-muted-on-field">{{ c.footer.text }}</p>
         <ul class="mt-6 grid gap-1 text-[0.9375rem]">
           <li><span class="inline-flex items-start gap-2.5 text-on-field/80"><Icon name="map-pin" class="mt-0.5 size-5 text-accent" /><span><span class="tbd" :data-tbd="c.tbd">{{ contact.address }}</span>, {{ c.meta.city }}</span></span></li>
-          <li><a :href="tel" :class="link"><Icon name="phone" class="size-5 text-accent" /><span class="tnum tbd" :data-tbd="c.tbd">{{ contact.phone }}</span></a></li>
+          <li v-for="p in [contact.phone, contact.phone2]" :key="p"><a :href="`tel:${p.replace(/\s/g, '')}`" :class="link"><Icon name="phone" class="size-5 text-accent" /><span class="tnum">{{ p }}</span></a></li>
           <li><a :href="`mailto:${contact.email}`" :class="link"><Icon name="envelope-simple" class="size-5 text-accent" /><span class="tbd" :data-tbd="c.tbd">{{ contact.email }}</span></a></li>
         </ul>
       </div>
@@ -42,6 +42,7 @@ const head = 'mb-3 border-b border-line-on-field pb-3 font-[family-name:var(--fo
         <p :class="head">{{ c.footer.contact }}</p>
         <p class="text-[0.9375rem] text-on-field/80">{{ c.contact.hours }}: <span class="tbd" :data-tbd="c.tbd">{{ contact.hours[lang] }}</span></p>
         <p class="mt-1 text-[0.9375rem] text-on-field/80">{{ c.contact.airportText }}</p>
+        <p class="mt-1 text-[0.9375rem] text-on-field/80">{{ c.contact.bothApps }}</p>
         <div class="mt-5 flex gap-2">
           <a :href="waLink(c.search.hello)" class="foot-btn" :aria-label="c.home.float.whatsapp"><Icon name="whatsapp-logo" class="size-5" /></a>
           <a :href="viber" class="foot-btn" :aria-label="c.home.float.viber"><Icon name="chat-circle-dots" class="size-5" /></a>

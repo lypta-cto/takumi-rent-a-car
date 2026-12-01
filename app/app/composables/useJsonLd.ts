@@ -34,7 +34,7 @@ export const websiteId = `${site.url}/#website`
  * Flip each flag (and fill app/data/fleet.ts `contact`) once the client confirms it.
  */
 const confirmed = {
-  phone: false, // contact.phone
+  phone: true, // contact.phone (vizit karta)
   email: false, // contact.email
   street: false, // contact.address (street + number)
   hours: false, // add `openingHoursSpecification` below when confirmed (phone is said to be answered 0–24)

@@ -3,7 +3,7 @@ import type { IconName } from '~/utils/icons'
 
 // Four steps as white cards (same pattern as the home page): icon tile, big outline number, title, text.
 const { c } = useSite()
-const icons: IconName[] = ['chat-circle-dots', 'seal-check', 'airplane-landing', 'clipboard-text']
+const icons: IconName[] = ['chat-circle-dots', 'seal-check', 'airplane-landing', 'key']
 </script>
 
 <template>

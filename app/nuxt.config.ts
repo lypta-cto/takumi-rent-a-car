@@ -54,7 +54,7 @@ export default defineNuxtConfig({
         { rel: 'preload', as: 'image', href: '/logo/takumi-wordmark.webp', type: 'image/webp', fetchpriority: 'high' },
       ],
       meta: [
-        { name: 'theme-color', content: '#16181B' }, // = --field (graphite header/footer)
+        { name: 'theme-color', content: '#0F1C36' }, // = --field (navy header/footer)
       ],
     },
   },

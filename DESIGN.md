@@ -1,29 +1,29 @@
 ---
-version: 3
+version: 3.1
 name: Takumi — rent a car Beograd
-description: "Asfalt i mesing" (decembar 2026). Klijent je izabrao rentacar-belgrade.com kao uzor strukture (video hero, katalog vozila sa cenom „od X € / dan", koraci, zašto mi, FAQ, plutajuća kontakt dugmad). Uzeta je samo struktura — boje, font, ikone, tekst i slike su naši. Grafit + topli papir + mesing iz Takumi logotipa, Barlow (pismo saobraćajnih tabli), Phosphor ikone.
+description: "Teget i zlato" (decembar 2026). Klijent je izabrao rentacar-belgrade.com kao uzor strukture (hero sa vozilom, katalog vozila sa cenom „od X € / dan", kalkulator, koraci, zašto mi, FAQ, plutajuća kontakt dugmad). Uzeta je samo struktura — boje, font, ikone, tekst i slike su naši. Teget sa vizit karte + topli papir + zlato iz Takumi logotipa, Instrument Sans, Phosphor ikone. Bez „pregleda u 40 tačaka" (klijent tražio da se izbaci, 1.12.2026). Telefoni sa vizit karte: +381 67 7742 552 i +381 67 773 5237 (oba WhatsApp + Viber).
 
 colors:
   ground: "#F4F2EC"        # topli papir — svetle sekcije
   surface: "#FFFFFF"       # kartice
-  ink: "#16181B"           # grafit — tekst, tamna dugmad
-  ink-muted: "#5B5F66"     # 5.6:1 na ground
-  line: "#E2DFD6"
-  accent: "#C9A04A"        # mesing iz logotipa — SAMO kao podloga, tekst na njoj je ink
-  on-accent: "#16181B"
-  accent-ink: "#84631C"    # mesing kao tekst na svetlom (4.9:1) — cene, eyebrow
+  ink: "#111A2E"           # teget-crna — tekst, tamna dugmad
+  ink-muted: "#556078"     # 5.6:1 na ground
+  line: "#E0DED6"
+  accent: "#C9A04A"        # zlato iz logotipa — SAMO kao podloga, tekst na njoj je on-accent
+  on-accent: "#0F1C36"
+  accent-ink: "#84631C"    # zlato kao tekst na svetlom (4.9:1) — cene, eyebrow
   accent-soft: "#F1E6CB"   # pločice ikona, pod ispod vozila
-  field: "#16181B"         # grafitne sekcije, header, footer
-  field-2: "#202327"       # kartice na grafitu
+  field: "#0F1C36"         # teget sekcije, header, footer (vizit karta)
+  field-2: "#18294A"       # kartice na tegetu
   on-field: "#F2EFE7"
-  muted-on-field: "#A2A6AC"
-  wash: "#0B0C0E"          # preliv preko videa/fotografije
+  muted-on-field: "#A3AEC2" # 7.6:1 na field
+  wash: "#070E1C"          # preliv preko fotografije
 typography:
-  display: "Barlow Semi Condensed 600/700 — VERZAL naslovi (h1 step-5 46–104px, sekcije step-3), cene"
-  text: "Barlow 400/500/600 — telo, UI, dugmad"
-  why: "Barlow je rađen po kalifornijskim saobraćajnim tablama i tablicama — put, vozilo, jasno čitanje u prolazu. Nije 'AI default' grotesk (Inter/Geist/Manrope), uži rez daje verzalnim naslovima automobilski ton bez trkačkog kiča. Self-host preko @nuxt/fonts, latin + latin-ext (č ć š ž đ)."
-  tracking: { display: "-0.01em", caps: "0.08em" }
-  leading: { display: 1.04, title: 1.2, text: 1.55 }
+  display: "Instrument Sans 600 — naslovi normalnim slovima (h1 step-5 40–76px, sekcije step-3 30–46px), poslednja reč u zlatu"
+  text: "Instrument Sans 400/500/600 — telo, UI, dugmad"
+  why: "Miran, blago uzan grotesk — elegantniji od saobraćajnog Barlow-a, klijent tražio lepši font. Self-host preko @nuxt/fonts, latin + latin-ext (č ć š ž đ)."
+  tracking: { display: "-0.025em", caps: "0.08em" }
+  leading: { display: 1.08, title: 1.2, text: 1.55 }
 icons: "Phosphor (MIT) — duotone za sadržaj, regular za UI glifove (strelice, meni, x). Uvoz kao ?raw SVG kroz app/utils/icons.ts + <Icon name>. Bez ručno crtanih stroke ikona i emoji."
 shape:
   radius: { s: 10px (dugmad, inputi, čipovi), m: 16px (kartice), l: 22px (veliki blokovi) }
