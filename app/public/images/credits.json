@@ -154,11 +154,11 @@
   },
   {
     "file": "scenes/hero.webp",
-    "title": "White BMW car parked outdoors at dusk",
-    "author": "Rana Singh",
-    "license": "Unsplash License",
-    "licenseUrl": "https://unsplash.com/license",
-    "sourceUrl": "https://unsplash.com/photos/iNW6rbxrmaU",
-    "modified": "brightened, right edge cropped, extended to the left with a blurred copy for text space, resized"
+    "title": "White Car Parked Beside the Brick Wall",
+    "author": "Kadir Akman",
+    "license": "Pexels License (free for commercial use)",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "sourceUrl": "https://www.pexels.com/photo/white-car-parked-beside-the-brick-wall-11490451/",
+    "modified": "licence plate blurred, mirrored, toned down, extended to the left with a blurred copy for text space, resized"
   }
 ]
