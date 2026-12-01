@@ -92,7 +92,7 @@ onBeforeUnmount(() => {
         <div class="mt-2 grid items-center gap-x-10 gap-y-6 lg:grid-cols-12">
           <div class="page-in lg:col-span-5" style="--d: 60ms">
             <p class="eyebrow">{{ className(car.class) }} · <span class="tnum">{{ car.year }}</span></p>
-            <h1 class="mt-3 text-step-4 uppercase leading-[0.98]">{{ car.brand }} <span class="block text-accent">{{ car.model }}</span></h1>
+            <h1 class="mt-3 text-step-4  leading-[0.98]">{{ car.brand }} <span class="block text-accent">{{ car.model }}</span></h1>
             <ul class="mt-6 flex flex-wrap gap-2 text-[0.875rem]">
               <li v-for="s in specs.slice(0, 3)" :key="s.i" class="inline-flex items-center gap-2 rounded-[8px] bg-field-2 px-3 py-1.5 ring-1 ring-line-on-field">
                 <Icon :name="s.i" class="size-4 text-accent" /><span class="capitalize">{{ s.v }}</span>
@@ -104,7 +104,7 @@ onBeforeUnmount(() => {
               <span class="text-muted-on-field">{{ c.home.perDay }}</span>
               <span class="text-[0.8125rem] text-muted-on-field">({{ c.pricing.fromNote }})</span>
             </p>
-            <p v-else class="mt-7 font-[family-name:var(--font-display)] text-step-3 font-bold uppercase text-accent">{{ c.pricing.onRequestShort }}</p>
+            <p v-else class="mt-7 font-[family-name:var(--font-display)] text-step-3 font-bold text-accent">{{ c.pricing.onRequestShort }}</p>
             <div class="mt-7 flex flex-wrap gap-3">
               <a href="#upit" class="btn btn-accent group min-h-12 px-6">{{ c.next.cta }}<Icon name="arrow-right" class="size-4 transition-transform duration-[var(--dur-base)] group-hover:translate-x-1" /></a>
               <a :href="waLink(c.car.message(name))" class="btn min-h-12 bg-on-field/10 px-6 ring-1 ring-on-field/20 hover:bg-on-field/15"><Icon name="whatsapp-logo" class="size-5 text-accent" />{{ c.nav.whatsapp }}</a>
@@ -125,7 +125,7 @@ onBeforeUnmount(() => {
         <div class="grid gap-4 lg:col-span-8">
           <!-- Specs -->
           <section class="rounded-[var(--radius-l)] bg-surface p-[clamp(20px,3vw,32px)] shadow-[var(--shadow-1)] ring-1 ring-line/70">
-            <h2 class="text-step-2 font-semibold uppercase">{{ c.car.specs }}</h2>
+            <h2 class="text-step-2 font-semibold ">{{ c.car.specs }}</h2>
             <dl class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
               <div v-for="s in specs" :key="s.i" class="flex items-center gap-3 rounded-[var(--radius-s)] bg-ground p-3">
                 <span class="flex size-11 shrink-0 items-center justify-center rounded-[10px] bg-accent-soft text-accent-ink"><Icon :name="s.i" class="size-6" /></span>
@@ -177,7 +177,7 @@ onBeforeUnmount(() => {
         <div class="grid gap-10 lg:grid-cols-12">
           <div class="lg:col-span-4">
             <p class="eyebrow">{{ c.nav.enquire }}</p>
-            <h2 class="mt-3 text-step-3 uppercase">{{ c.car.inquire }}</h2>
+            <h2 class="mt-3 text-step-3 ">{{ c.car.inquire }}</h2>
             <p class="mt-3 max-w-[40ch] text-ink-muted">{{ c.contact.formText }}</p>
             <div class="mt-7 flex items-center gap-4 rounded-[var(--radius-m)] bg-[radial-gradient(120%_80%_at_50%_100%,var(--accent-soft),var(--ground)_70%)] p-3 pr-5">
               <CarImage :slug="car.slug" alt="" sizes="120px" class="w-24 shrink-0 sm:w-28" />

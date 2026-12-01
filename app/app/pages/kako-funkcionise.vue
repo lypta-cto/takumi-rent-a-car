@@ -77,7 +77,7 @@ const returnIcons: IconName[] = ['map-pin', 'clock', 'clipboard-text', 'gas-pump
       <div class="wrap relative grid gap-10 lg:grid-cols-12 lg:items-start">
         <div class="lg:col-span-5">
           <p v-reveal class="eyebrow">{{ c.how.eyebrows.return }}</p>
-          <h2 v-reveal class="mt-3 text-step-3 uppercase">{{ c.how.returnTitle }}</h2>
+          <h2 v-reveal class="mt-3 text-step-3 ">{{ c.how.returnTitle }}</h2>
           <p v-reveal class="mt-3 max-w-[44ch] text-muted-on-field">{{ c.how.returnText }}</p>
         </div>
         <dl class="grid gap-3 sm:grid-cols-2 lg:col-span-7">

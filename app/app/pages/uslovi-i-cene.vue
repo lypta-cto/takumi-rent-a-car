@@ -20,7 +20,7 @@ const ruleIcons: IconName[] = ['steering-wheel', 'clipboard-text', 'gas-pump', '
         <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
           <div>
             <p class="eyebrow">{{ c.termsPage.priceEyebrow }}</p>
-            <h2 id="prices" class="mt-3 text-step-3 uppercase">{{ c.termsPage.priceTitle }}</h2>
+            <h2 id="prices" class="mt-3 text-step-3 ">{{ c.termsPage.priceTitle }}</h2>
           </div>
           <div class="flex flex-wrap items-center gap-3">
             <CurrencySwitch />
@@ -79,7 +79,7 @@ const ruleIcons: IconName[] = ['steering-wheel', 'clipboard-text', 'gas-pump', '
           v-for="(col, ci) in [{ t: c.termsPage.includedTitle, rows: c.termsPage.included }, { t: c.termsPage.extraTitle, rows: c.termsPage.extra }]" :key="col.t" v-reveal="ci * 70"
           class="rounded-[var(--radius-l)] bg-surface p-[clamp(20px,3vw,32px)] shadow-[var(--shadow-1)] ring-1 ring-line/70"
         >
-          <h2 class="flex items-center gap-3 text-step-2 font-semibold uppercase">
+          <h2 class="flex items-center gap-3 text-step-2 font-semibold ">
             <span class="flex size-11 items-center justify-center rounded-[10px] bg-accent-soft text-accent-ink"><Icon :name="ci === 0 ? 'check-circle' : 'hand-coins'" class="size-6" /></span>{{ col.t }}
           </h2>
           <dl class="mt-5">
@@ -98,7 +98,7 @@ const ruleIcons: IconName[] = ['steering-wheel', 'clipboard-text', 'gas-pump', '
       <section class="mt-[var(--section)] grid gap-4 lg:grid-cols-12">
         <div class="lg:col-span-7">
           <p v-reveal class="eyebrow">{{ c.termsPage.rulesEyebrow }}</p>
-          <h2 v-reveal class="mt-3 text-step-3 uppercase">{{ c.termsPage.rulesTitle }}</h2>
+          <h2 v-reveal class="mt-3 text-step-3 ">{{ c.termsPage.rulesTitle }}</h2>
           <dl class="mt-8 grid gap-2.5">
             <div v-for="(r, i) in c.termsPage.rules" :key="r.k" v-reveal="i * 40" class="grid grid-cols-[2.75rem_1fr] items-start gap-x-4 gap-y-1 rounded-[var(--radius-m)] bg-surface p-4 shadow-[var(--shadow-1)] ring-1 ring-line/70 sm:grid-cols-[2.75rem_9rem_1fr] sm:items-center">
               <dt class="contents">
@@ -112,7 +112,7 @@ const ruleIcons: IconName[] = ['steering-wheel', 'clipboard-text', 'gas-pump', '
         <div class="on-field relative isolate self-start overflow-hidden rounded-[var(--radius-l)] bg-field p-[clamp(24px,3.5vw,40px)] text-on-field lg:sticky lg:top-[96px] lg:col-span-4 lg:col-start-9">
           <div class="pointer-events-none absolute -right-28 -top-28 -z-10 size-[360px] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--accent)_22%,transparent),transparent_65%)]" aria-hidden="true" />
           <span class="flex size-12 items-center justify-center rounded-[12px] bg-accent/15 text-accent"><Icon name="shield-check" class="size-7" /></span>
-          <h2 class="mt-5 text-step-2 font-semibold uppercase">{{ c.termsPage.depositTitle }}</h2>
+          <h2 class="mt-5 text-step-2 font-semibold ">{{ c.termsPage.depositTitle }}</h2>
           <dl class="mt-4">
             <div v-for="d in c.termsPage.deposits" :key="d.l" class="flex flex-col border-t border-line-on-field py-5">
               <dt class="order-last mt-2 text-[0.875rem] text-muted-on-field">{{ d.l }}</dt>

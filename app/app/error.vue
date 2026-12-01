@@ -33,7 +33,7 @@ const home = () => clearError({ redirect: lp('index') })
       <div class="wrap grid items-center gap-8 py-[clamp(40px,6vw,88px)] md:grid-cols-12">
         <div class="md:col-span-6">
           <p class="eyebrow tnum">{{ c.error.code }} {{ props.error.statusCode }}</p>
-          <h1 class="mt-3 max-w-[16ch] text-step-4 uppercase leading-[0.98]">{{ copy.title }}</h1>
+          <h1 class="mt-3 max-w-[16ch] text-step-4  leading-[0.98]">{{ copy.title }}</h1>
           <p class="mt-4 max-w-[44ch] text-muted-on-field">{{ copy.text }}</p>
           <button type="button" class="btn btn-accent group mt-8 min-h-12 px-6" @click="home">{{ c.error.home }}<Icon name="arrow-right" class="size-4 transition-transform duration-[var(--dur-base)] group-hover:translate-x-1" /></button>
         </div>
@@ -46,7 +46,7 @@ const home = () => clearError({ redirect: lp('index') })
 
     <div class="wrap pt-[clamp(40px,6vw,72px)] pb-[clamp(64px,8vw,112px)]">
       <nav :aria-label="c.error.links">
-        <h2 class="text-step-2 font-semibold uppercase">{{ c.error.links }}</h2>
+        <h2 class="text-step-2 font-semibold ">{{ c.error.links }}</h2>
         <ul class="mt-5 grid gap-3 sm:grid-cols-2">
           <li v-for="l in links" :key="l.to">
             <NuxtLink :to="l.to" class="group flex min-h-16 items-center gap-4 rounded-[var(--radius-m)] bg-surface p-4 shadow-[var(--shadow-1)] ring-1 ring-line/70 transition-[translate,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-out)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-2)]">

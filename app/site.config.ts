@@ -9,8 +9,7 @@ export default {
   ogImage: '/og.jpg',
   skipLabel: 'Preskoči na sadržaj',
   fonts: [
-    // Barlow (OFL) — grotesk modelled on US highway signs; Semi Condensed for headings. latin-ext = č ć š ž đ.
-    { name: 'Barlow', provider: 'google', weights: [400, 500, 600], styles: ['normal'], subsets: ['latin', 'latin-ext'] },
-    { name: 'Barlow Semi Condensed', provider: 'google', weights: [600, 700], styles: ['normal'], subsets: ['latin', 'latin-ext'] },
+    // Instrument Sans (OFL) — calm, slightly narrow grotesk for headings and text. latin-ext = č ć š ž đ.
+    { name: 'Instrument Sans', provider: 'google', weights: [400, 500, 600, 700], styles: ['normal'], subsets: ['latin', 'latin-ext'] },
   ] as { name: string, provider?: string, weights?: (number | string)[], styles?: ('normal' | 'italic')[], subsets?: string[], providerOptions?: Record<string, unknown> }[],
 }

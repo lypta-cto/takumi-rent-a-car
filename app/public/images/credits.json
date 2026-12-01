@@ -151,5 +151,14 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Toyota_Corolla_Hybrid_Hatchback_SGZxxxxA_2024-04-21.jpg",
     "modified": "background removed, recropped, licence plate blanked"
+  },
+  {
+    "file": "scenes/hero.webp",
+    "title": "vehicle driving through empty road",
+    "author": "Raivis Razgals",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceUrl": "https://unsplash.com/photos/ostLWBW4hsw",
+    "modified": "cropped to 16:9, resized, licence plate blurred"
   }
 ]

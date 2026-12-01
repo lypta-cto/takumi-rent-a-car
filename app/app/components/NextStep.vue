@@ -9,7 +9,7 @@ const { c, lp, waLink } = useSite()
     <div class="pointer-events-none absolute -bottom-40 -right-24 -z-10 size-[520px] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--accent)_26%,transparent),transparent_65%)]" aria-hidden="true" />
     <div class="relative p-[clamp(24px,4.5vw,56px)] md:col-span-7">
       <p v-reveal class="eyebrow">{{ c.home.ctaEyebrow }}</p>
-      <h2 v-reveal="60" class="mt-3 max-w-[18ch] text-step-3 uppercase">{{ c.next.title }}</h2>
+      <h2 v-reveal="60" class="mt-3 max-w-[18ch] text-step-3 ">{{ c.next.title }}</h2>
       <p v-reveal="120" class="mt-3 max-w-[44ch] text-muted-on-field">{{ c.next.text }}</p>
       <div v-reveal="180" class="mt-8 flex flex-wrap gap-3">
         <NuxtLink :to="`${lp('kontakt')}#upit`" class="btn btn-accent group min-h-12 px-6">

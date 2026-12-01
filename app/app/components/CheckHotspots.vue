@@ -10,7 +10,7 @@ const spot = computed(() => c.value.check.hotspots[active.value]!)
   <div class="grid overflow-hidden rounded-[var(--radius-l)] bg-surface shadow-[var(--shadow-1)] ring-1 ring-line/70 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
     <div class="p-[clamp(24px,4vw,56px)] pb-0 lg:col-span-5 lg:pb-0 lg:pr-0">
       <p v-reveal class="eyebrow">{{ c.how.eyebrows.check }}</p>
-      <h2 v-reveal class="mt-3 text-step-3 uppercase">{{ c.check.title }}</h2>
+      <h2 v-reveal class="mt-3 text-step-3 ">{{ c.check.title }}</h2>
       <p v-reveal class="mt-3 max-w-[46ch] text-ink-muted">{{ c.check.text }}</p>
     </div>
 

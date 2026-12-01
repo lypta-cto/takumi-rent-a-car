@@ -9,7 +9,7 @@ usePageSeo({ title: c.value.meta.title, description: c.value.meta.description })
 const tel = computed(() => `tel:${contact.phone.replace(/\s/g, '')}`)
 const ic = (n: string) => n as IconName
 // Hero background: a still photo with a Ken Burns drift (client preferred it to the steering-wheel video).
-const heroScene = 'road'
+const heroScene = 'hero'
 /** Heading split so the last word can carry the accent colour (as in the reference). */
 const split = (t: string) => { const i = t.trimEnd().lastIndexOf(' '); return i < 0 ? ['', t] : [t.slice(0, i + 1), t.slice(i + 1)] }
 
@@ -21,17 +21,17 @@ const openFaq = ref<number | null>(0)
 <template>
   <div>
     <!-- Hero: full-bleed clip with a dark wash from the left; title, action, three facts docked at the foot -->
-    <section class="on-photo relative isolate flex min-h-[clamp(560px,78svh,760px)] items-end overflow-hidden bg-field text-on-photo">
+    <section class="on-photo relative isolate flex min-h-[max(640px,min(100svh,980px))] items-end overflow-hidden bg-field text-on-photo">
       <div class="hero-media absolute inset-0 -z-10">
-        <Scene :name="heroScene" wash="none" eager position="62% 55%" />
+        <Scene :name="heroScene" wash="none" eager position="70% 60%" />
       </div>
-      <div class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,color-mix(in_srgb,var(--wash)_88%,transparent)_0%,color-mix(in_srgb,var(--wash)_62%,transparent)_45%,color-mix(in_srgb,var(--wash)_20%,transparent)_100%)] max-md:bg-[linear-gradient(0deg,color-mix(in_srgb,var(--wash)_92%,transparent)_0%,color-mix(in_srgb,var(--wash)_60%,transparent)_55%,color-mix(in_srgb,var(--wash)_35%,transparent)_100%)]" aria-hidden="true" />
+      <div class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,color-mix(in_srgb,var(--wash)_92%,transparent)_0%,color-mix(in_srgb,var(--wash)_74%,transparent)_42%,color-mix(in_srgb,var(--wash)_42%,transparent)_100%)] max-md:bg-[linear-gradient(0deg,color-mix(in_srgb,var(--wash)_92%,transparent)_0%,color-mix(in_srgb,var(--wash)_60%,transparent)_55%,color-mix(in_srgb,var(--wash)_35%,transparent)_100%)]" aria-hidden="true" />
       <div class="wrap w-full pb-8 pt-32 sm:pb-10">
         <p class="hero-in inline-flex items-center gap-2.5 rounded-full bg-on-photo/10 py-1.5 pl-2 pr-4 text-[0.8125rem] font-medium tracking-[0.02em] ring-1 ring-on-photo/15 backdrop-blur-md" style="--d: 80ms">
           <span class="flex gap-[3px]" aria-hidden="true"><span v-for="i in 3" :key="i" class="h-3 w-[3px] skew-x-[-18deg] rounded-[1px] bg-accent" /></span>
           {{ c.home.eyebrow }}
         </p>
-        <h1 class="hero-in mt-6 text-[clamp(2.75rem,1.6rem+4.4vw,5.5rem)] uppercase leading-[0.95]" style="--d: 160ms">{{ c.home.title }}<span class="block text-accent">{{ c.home.titleAccent }}</span></h1>
+        <h1 class="hero-in mt-6 max-w-[16ch] text-step-5" style="--d: 160ms">{{ c.home.title }} <span class="text-accent">{{ c.home.titleAccent }}</span></h1>
         <p class="hero-in mt-6 max-w-[52ch] text-step-0 text-on-photo/85" style="--d: 260ms">{{ c.home.text }}</p>
         <div class="hero-in mt-8 flex flex-wrap gap-3" style="--d: 340ms">
           <NuxtLink :to="lp('flota')" class="btn btn-accent group min-h-12 px-6 text-[1rem]">
@@ -54,7 +54,7 @@ const openFaq = ref<number | null>(0)
     <section class="wrap pt-[var(--section)]">
       <div class="mx-auto max-w-[44rem] text-center">
         <p v-reveal class="eyebrow justify-center">{{ c.nav.fleet }}</p>
-        <h2 v-reveal class="mt-3 text-step-3 uppercase">{{ split(c.home.offerTitle)[0] }}<span class="text-accent-ink">{{ split(c.home.offerTitle)[1] }}</span></h2>
+        <h2 v-reveal class="mt-3 text-step-3 ">{{ split(c.home.offerTitle)[0] }}<span class="text-accent-ink">{{ split(c.home.offerTitle)[1] }}</span></h2>
         <p v-reveal class="mt-3 text-ink-muted">{{ c.home.offerText }}</p>
       </div>
       <ul class="no-scrollbar -mx-[var(--gutter)] mt-12 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-[var(--gutter)] px-[var(--gutter)] pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
@@ -70,7 +70,7 @@ const openFaq = ref<number | null>(0)
     <section id="kalkulator" class="wrap scroll-mt-[96px] pt-[var(--section)]">
       <div class="mx-auto max-w-[44rem] text-center">
         <p v-reveal class="eyebrow justify-center">{{ c.pricing.eyebrow }}</p>
-        <h2 v-reveal class="mt-3 text-step-3 uppercase">{{ split(c.pricing.title)[0] }}<span class="text-accent-ink">{{ split(c.pricing.title)[1] }}</span></h2>
+        <h2 v-reveal class="mt-3 text-step-3 ">{{ split(c.pricing.title)[0] }}<span class="text-accent-ink">{{ split(c.pricing.title)[1] }}</span></h2>
         <p v-reveal class="mt-3 text-ink-muted">{{ c.pricing.text }}</p>
       </div>
       <PriceCalculator v-reveal="80" class="mt-10" />
@@ -81,7 +81,7 @@ const openFaq = ref<number | null>(0)
       <div ref="stepsEl" class="wrap">
         <div class="mx-auto max-w-[44rem] text-center">
           <p class="eyebrow justify-center">{{ c.nav.how }}</p>
-          <h2 class="mt-3 text-step-3 uppercase">{{ split(c.home.stepsTitle)[0] }}<span class="text-accent-ink">{{ split(c.home.stepsTitle)[1] }}</span></h2>
+          <h2 class="mt-3 text-step-3 ">{{ split(c.home.stepsTitle)[0] }}<span class="text-accent-ink">{{ split(c.home.stepsTitle)[1] }}</span></h2>
           <p class="mt-3 text-ink-muted">{{ c.home.stepsText }}</p>
         </div>
         <ol class="relative mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4" :class="{ 'steps-hidden': stepsHidden }">
@@ -104,7 +104,7 @@ const openFaq = ref<number | null>(0)
       <div ref="whyEl" class="wrap relative grid items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
         <div>
           <p class="eyebrow">Takumi</p>
-          <h2 class="mt-3 text-step-3 uppercase">{{ split(c.home.whyTitle)[0] }}<span class="text-accent">{{ split(c.home.whyTitle)[1] }}</span></h2>
+          <h2 class="mt-3 text-step-3 ">{{ split(c.home.whyTitle)[0] }}<span class="text-accent">{{ split(c.home.whyTitle)[1] }}</span></h2>
           <p class="mt-3 max-w-[48ch] text-muted-on-field">{{ c.home.whyText }}</p>
           <ul class="mt-10 grid gap-3 sm:grid-cols-2">
             <li v-for="(w, i) in c.home.why" :key="w.title" v-reveal="(i % 2) * 70" class="group rounded-[var(--radius-m)] bg-field-2 p-5 ring-1 ring-line-on-field transition-[background-color,box-shadow] duration-[var(--dur-base)] hover:ring-accent/40">
@@ -144,7 +144,7 @@ const openFaq = ref<number | null>(0)
     <section class="wrap pt-[var(--section)]">
       <div class="mx-auto max-w-[44rem] text-center">
         <p class="eyebrow justify-center">FAQ</p>
-        <h2 class="mt-3 text-step-3 uppercase">{{ split(c.home.faqTitle)[0] }}<span class="text-accent-ink">{{ split(c.home.faqTitle)[1] }}</span></h2>
+        <h2 class="mt-3 text-step-3 ">{{ split(c.home.faqTitle)[0] }}<span class="text-accent-ink">{{ split(c.home.faqTitle)[1] }}</span></h2>
         <p class="mt-3 text-ink-muted">{{ c.home.faqText }}</p>
       </div>
       <ul class="mx-auto mt-10 grid max-w-[52rem] gap-2.5">
@@ -176,7 +176,7 @@ const openFaq = ref<number | null>(0)
         <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--wash)_55%,transparent),color-mix(in_srgb,var(--wash)_85%,transparent))]" aria-hidden="true" />
         <div class="wrap">
           <p v-reveal class="inline-flex items-center gap-2 rounded-full bg-on-photo/10 px-4 py-1.5 text-[0.8125rem] font-medium ring-1 ring-on-photo/15 backdrop-blur-md"><Icon name="clock" class="size-4 text-accent" />{{ c.home.ctaEyebrow }}</p>
-          <h2 v-reveal="60" class="mx-auto mt-6 max-w-[16ch] text-step-4 uppercase">{{ split(c.home.ctaTitle)[0] }}<span class="text-accent">{{ split(c.home.ctaTitle)[1] }}</span></h2>
+          <h2 v-reveal="60" class="mx-auto mt-6 max-w-[16ch] text-step-4 ">{{ split(c.home.ctaTitle)[0] }}<span class="text-accent">{{ split(c.home.ctaTitle)[1] }}</span></h2>
           <p v-reveal="120" class="mx-auto mt-5 max-w-[52ch] text-on-photo/85">{{ c.home.ctaText }}</p>
           <div v-reveal="180" class="mt-9 flex flex-wrap justify-center gap-3">
             <NuxtLink :to="lp('flota')" class="btn btn-accent group min-h-12 px-6 text-[1rem]"><Icon name="car" class="size-5" />{{ c.home.cta }}<Icon name="arrow-right" class="size-4 transition-transform duration-[var(--dur-base)] group-hover:translate-x-1" /></NuxtLink>
@@ -198,7 +198,7 @@ const openFaq = ref<number | null>(0)
 @media (prefers-reduced-motion: no-preference) {
   .hero-in { animation: hero-rise 900ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
   /* Ken Burns: slow drift + zoom on the still photo, back and forth */
-  .hero-media { animation: ken-burns 26s var(--ease-in-out) infinite alternate; transform-origin: 65% 60%; }
+  .hero-media { animation: ken-burns 24s var(--ease-in-out) infinite alternate; transform-origin: 70% 62%; }
   .band-track { animation: band 38s linear infinite; }
   .band:hover .band-track { animation-play-state: paused; }
   .steps-hidden .step { opacity: 0; transform: translateY(18px); }
@@ -211,6 +211,6 @@ const openFaq = ref<number | null>(0)
   .why-car-hidden { transform: translateX(28%); opacity: 0; }
 }
 @keyframes hero-rise { from { opacity: 0; transform: translateY(22px); } }
-@keyframes ken-burns { from { transform: scale(1.04) translate3d(0, 0, 0); } to { transform: scale(1.16) translate3d(-2.5%, -1.5%, 0); } }
+@keyframes ken-burns { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.08) translate3d(-1.5%, -0.8%, 0); } }
 @keyframes band { to { transform: translateX(-50%); } }
 </style>

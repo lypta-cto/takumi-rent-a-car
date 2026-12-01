@@ -50,7 +50,7 @@ const tel = computed(() => `tel:${contact.phone.replace(/\s/g, '')}`)
       solid ? 'bg-field/92 shadow-[0_1px_0_var(--line-on-field)] backdrop-blur-lg' : 'bg-transparent',
     ]"
   >
-    <div class="mx-auto flex h-[76px] max-w-[calc(var(--max)+2*var(--gutter))] items-center justify-between gap-4 px-[var(--gutter)]">
+    <div class="wrap flex h-[76px] items-center justify-between gap-4">
       <NuxtLink :to="lp('index')" :aria-label="c.nav.home" class="inline-flex min-h-11 shrink-0 items-center"><Logo /></NuxtLink>
 
       <nav class="hidden items-center gap-1 lg:flex" :aria-label="c.nav.main">
@@ -89,7 +89,7 @@ const tel = computed(() => `tel:${contact.phone.replace(/\s/g, '')}`)
       leave-active-class="transition-opacity duration-[var(--dur-fast)]" leave-to-class="opacity-0"
     >
       <div v-if="open" id="mobile-nav" class="border-t border-line-on-field bg-field lg:hidden">
-        <nav class="mx-auto flex max-w-[var(--max)] flex-col px-[var(--gutter)] pb-6 pt-2" :aria-label="c.nav.main">
+        <nav class="wrap flex flex-col pb-6 pt-2" :aria-label="c.nav.main">
           <NuxtLink
             v-for="(l, i) in links" :key="l.to" :to="l.to" :aria-current="l.current"
             class="menu-item flex min-h-14 items-center justify-between border-b border-line-on-field font-[family-name:var(--font-display)] text-step-2 font-semibold"

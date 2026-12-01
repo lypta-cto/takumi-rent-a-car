@@ -127,7 +127,7 @@ const select = 'field min-h-11 cursor-pointer rounded-[var(--radius-s)] bg-surfa
           <div class="flex items-start gap-4">
             <span class="flex size-12 shrink-0 items-center justify-center rounded-[12px] bg-accent/15 text-accent"><Icon name="headset" class="size-6" /></span>
             <div>
-              <h2 class="text-step-2 font-semibold uppercase">{{ c.fleetPage.helpTitle }}</h2>
+              <h2 class="text-step-2 font-semibold ">{{ c.fleetPage.helpTitle }}</h2>
               <p class="mt-2 max-w-[48ch] text-[0.9375rem] text-muted-on-field">{{ c.fleetPage.helpText }}</p>
             </div>
           </div>

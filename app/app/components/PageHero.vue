@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Inner-page head (v3): graphite band right under the sticky graphite header — breadcrumb, brass eyebrow,
-// UPPERCASE Barlow Semi Condensed title, muted text. Optional `scene` puts a photo behind it with a wash
+// Instrument Sans semibold title, muted text. Optional `scene` puts a photo behind it with a wash
 // from the left (like the home hero). The default slot sits under the text (facts, chips, actions).
 const props = withDefaults(defineProps<{
   title: string
@@ -39,7 +39,7 @@ const { c, lp, rich } = useSite()
         </ol>
       </nav>
       <p v-if="props.eyebrow" class="page-in eyebrow mt-3 sm:mt-5" style="--d: 60ms">{{ props.eyebrow }}</p>
-      <h1 class="page-in mt-3 max-w-[22ch] text-step-4 uppercase leading-[0.98]" style="--d: 120ms">{{ props.title }}</h1>
+      <h1 class="page-in mt-3 max-w-[22ch] text-step-4  leading-[0.98]" style="--d: 120ms">{{ props.title }}</h1>
       <p
         v-if="props.text" class="page-in mt-4 max-w-[56ch] text-step-0"
         :class="props.scene ? 'text-on-photo/85' : 'text-muted-on-field'" style="--d: 180ms" v-html="rich(props.text)"

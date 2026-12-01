@@ -2,10 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": false,
   "redirects": [
-    { "source": "/v2", "destination": "/", "permanent": true, "statusCode": 301 },
-    { "source": "/v2/:path*", "destination": "/", "permanent": true, "statusCode": 301 },
-    { "source": "/en/v2", "destination": "/en", "permanent": true, "statusCode": 301 },
-    { "source": "/en/v2/:path*", "destination": "/en", "permanent": true, "statusCode": 301 }
+    { "source": "/v2", "destination": "/", "permanent": true },
+    { "source": "/v2/:path*", "destination": "/", "permanent": true },
+    { "source": "/en/v2", "destination": "/en", "permanent": true },
+    { "source": "/en/v2/:path*", "destination": "/en", "permanent": true }
   ],
   "headers": [
     {

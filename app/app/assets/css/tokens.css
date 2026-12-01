@@ -1,5 +1,5 @@
 /* Takumi v3 — "Asfalt i mesing" (decembar 2026). Values from ../DESIGN.md.
-   Graphite + warm paper + the brass of the client's logo; Barlow (highway-sign grotesk). */
+   Graphite + warm paper + the brass of the client's logo; Instrument Sans. */
 :root {
   --ground: #F4F2EC;             /* warm paper */
   --surface: #FFFFFF;            /* cards */
@@ -25,28 +25,28 @@
   --warning: #84631C;
   --danger: #A3352B;
 
-  --font-display: "Barlow Semi Condensed", "Barlow", "Helvetica Neue", Arial, sans-serif;
-  --font-text: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-text: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-text);
   --font-stretch-display: 100%;
   --font-stretch-text: 100%;
-  --font-weight-display: 700;
+  --font-weight-display: 600;
   --font-weight-text: 400;
   --font-weight-strong: 600;
-  --tracking-display: -0.01em;
-  --tracking-title: -0.005em;
+  --tracking-display: -0.025em;
+  --tracking-title: -0.012em;
   --tracking-text: 0em;
   --tracking-caps: 0.08em;
-  --leading-display: 1.04;
+  --leading-display: 1.08;
   --leading-title: 1.2;
   --leading-text: 1.55;
   --step--1: 0.875rem;                                    /* 14 — UI, meta */
   --step-0: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);     /* 16–17 — body */
   --step-1: clamp(1.1875rem, 1.1rem + 0.3vw, 1.375rem);   /* 19–22 — card title */
   --step-2: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);          /* 24–32 */
-  --step-3: clamp(2rem, 1.55rem + 1.8vw, 3.25rem);        /* 32–52 — section */
-  --step-4: clamp(2.5rem, 1.8rem + 2.8vw, 4.5rem);        /* 40–72 */
-  --step-5: clamp(2.875rem, 1.6rem + 5.2vw, 6.5rem);      /* 46–104 — hero */
+  --step-3: clamp(1.875rem, 1.5rem + 1.5vw, 2.875rem);    /* 30–46 — section */
+  --step-4: clamp(2.25rem, 1.7rem + 2.2vw, 3.75rem);      /* 36–60 */
+  --step-5: clamp(2.5rem, 1.7rem + 3.4vw, 4.75rem);       /* 40–76 — hero */
 
   --gutter: clamp(16px, 3vw, 40px);
   --section: clamp(88px, 10vw, 152px);

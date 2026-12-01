@@ -41,7 +41,7 @@ const cards = computed<{ k: string, v: string, sub: string, href: string, i: Ico
       <div class="mt-4 grid gap-4 lg:grid-cols-12">
         <section id="upit" class="scroll-mt-[96px] rounded-[var(--radius-l)] bg-surface p-[clamp(20px,4vw,48px)] shadow-[var(--shadow-1)] ring-1 ring-line/70 lg:order-last lg:col-span-7">
           <p class="eyebrow">{{ c.nav.enquire }}</p>
-          <h2 class="mt-3 text-step-3 uppercase">{{ c.contact.formTitle }}</h2>
+          <h2 class="mt-3 text-step-3 ">{{ c.contact.formTitle }}</h2>
           <p class="mt-3 max-w-[52ch] text-ink-muted">{{ c.contact.formText }}</p>
           <InquiryForm class="mt-8" />
         </section>
@@ -52,7 +52,7 @@ const cards = computed<{ k: string, v: string, sub: string, href: string, i: Ico
             <div class="absolute inset-0 -z-10 bg-[linear-gradient(0deg,color-mix(in_srgb,var(--wash)_92%,transparent)_0%,color-mix(in_srgb,var(--wash)_60%,transparent)_55%,color-mix(in_srgb,var(--wash)_10%,transparent)_100%)]" aria-hidden="true" />
             <div class="relative w-full p-6 sm:p-7">
               <span class="flex size-11 items-center justify-center rounded-[10px] bg-accent/20 text-accent backdrop-blur-md"><Icon name="airplane-landing" class="size-6" /></span>
-              <h2 class="mt-4 text-step-2 font-semibold uppercase leading-tight">{{ c.contact.airport }}</h2>
+              <h2 class="mt-4 text-step-2 font-semibold  leading-tight">{{ c.contact.airport }}</h2>
               <ul class="mt-4 grid gap-2 border-t border-on-photo/20 pt-4 text-[0.9375rem]">
                 <li v-for="a in c.contact.airportItems" :key="a" class="flex items-start gap-2.5">
                   <Icon name="check-circle" class="mt-0.5 size-5 shrink-0 text-accent" />

@@ -7,11 +7,10 @@ import { carImage, fleet } from './app/data/fleet'
 const i18nFile = new URL('./i18n/config.json', import.meta.url)
 const i18n = existsSync(i18nFile) ? JSON.parse(readFileSync(i18nFile, 'utf8')) : null
 
-// Faces used above the fold get <link rel="preload">: body Barlow 400 (latin + latin-ext for č ć š ž đ)
-// and the Semi Condensed 700 headline. Everything else loads on demand (font-display: swap).
+// Faces used above the fold get <link rel="preload">: Instrument Sans 400 body and 600 headline
+// (latin + latin-ext for č ć š ž đ). Everything else loads on demand (font-display: swap).
 const fontPreload: Record<string, { subsets: string[], weights: number[] }> = {
-  'Barlow': { subsets: ['latin', 'latin-ext'], weights: [400] },
-  'Barlow Semi Condensed': { subsets: ['latin'], weights: [700] },
+  'Instrument Sans': { subsets: ['latin', 'latin-ext'], weights: [400, 600] },
 }
 
 export default defineNuxtConfig({
