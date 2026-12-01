@@ -2,7 +2,8 @@
 import { fleet } from '~/data/fleet'
 import { currencies as rates } from '~/data/currency'
 
-// Rental price calculator: car · pickup · return → days, tier, € per day, total, saving, deposit.
+// Rental price calculator, plain booking-form style: car · pickup · return, the daily price list
+// (current row marked) and a short receipt: days × price per day = total, deposit, WhatsApp.
 // Prices come from fleet.ts (`rates`, set by the client); the currency switch converts for display only.
 // `car` fixes the vehicle (car page); `compact` stacks everything for a narrow column.
 const props = withDefaults(defineProps<{ car?: string, compact?: boolean }>(), { car: undefined, compact: false })
@@ -44,104 +45,84 @@ function openPicker(e: MouseEvent) {
   const el = e.currentTarget as HTMLInputElement & { showPicker?: () => void }
   try { el.showPicker?.() } catch { /* native behaviour stays */ }
 }
-const field = 'block h-12 w-full min-w-0 appearance-none rounded-[var(--radius-s)] border-0 bg-ground px-3.5 text-step-0 font-medium leading-tight shadow-[inset_0_0_0_1px_var(--line)] outline-none transition-[box-shadow,background-color] duration-[var(--dur-fast)] hover:shadow-[inset_0_0_0_1px_var(--field-line)] focus:bg-surface focus:shadow-[inset_0_0_0_1.5px_var(--ink)]'
-const label = 'mb-1.5 block text-[0.8125rem] font-semibold'
+const field = 'block h-12 w-full min-w-0 appearance-none rounded-[var(--radius-s)] border border-line bg-surface px-3.5 text-step-0 leading-tight outline-none transition-[border-color,box-shadow] duration-[var(--dur-fast)] hover:border-field-line focus:border-ink focus:shadow-[0_0_0_1px_var(--ink)]'
+const label = 'mb-1.5 block text-[0.8125rem] font-medium text-ink-muted'
 </script>
 
 <template>
-  <div class="calc overflow-hidden rounded-[var(--radius-l)] bg-surface shadow-[var(--shadow-1)] ring-1 ring-line/70" :class="compact ? '' : 'grid lg:grid-cols-[1.05fr_0.95fr]'">
-    <!-- Inputs -->
-    <div :class="compact ? 'p-5 sm:p-6' : 'p-[clamp(20px,3.5vw,40px)]'">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <p class="flex items-center gap-2 text-[0.9375rem] font-semibold"><Icon name="currency-eur" class="size-5 text-accent-ink" />{{ compact ? c.pricing.table : c.pricing.eyebrow }}</p>
-        <CurrencySwitch />
-      </div>
-
-      <div class="mt-5 grid gap-4" :class="compact ? '' : 'sm:grid-cols-2'">
-        <label v-if="!props.car" class="sm:col-span-2">
-          <span :class="label">{{ c.pricing.car }}</span>
-          <span class="relative block">
-            <select v-model="slug" :class="[field, 'pr-10']">
-              <option v-for="f in fleet" :key="f.slug" :value="f.slug">{{ f.brand }} {{ f.model }}{{ f.rates ? '' : ` — ${c.pricing.onRequestShort}` }}</option>
-            </select>
-            <Icon name="caret-down" class="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-muted" />
-          </span>
+  <div class="rounded-[var(--radius-m)] bg-surface shadow-[var(--shadow-1)] ring-1 ring-line/70">
+    <!-- 1. Car and dates -->
+    <div class="grid gap-3 border-b border-line" :class="compact ? 'p-5' : 'p-[clamp(18px,3vw,32px)] md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] md:gap-4'">
+      <label v-if="!props.car">
+        <span :class="label">{{ c.pricing.car }}</span>
+        <span class="relative block">
+          <select v-model="slug" :class="[field, 'pr-10 font-medium']">
+            <option v-for="f in fleet" :key="f.slug" :value="f.slug">{{ f.brand }} {{ f.model }}{{ f.rates ? '' : ` — ${c.pricing.onRequestShort}` }}</option>
+          </select>
+          <Icon name="caret-down" class="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-muted" />
+        </span>
+      </label>
+      <div class="grid gap-3 min-[360px]:grid-cols-2" :class="compact ? '' : 'md:contents'">
+        <label>
+          <span :class="label">{{ c.pricing.from }}</span>
+          <input v-model="from" type="date" :min="today || undefined" :class="[field, 'date']" @click="openPicker">
         </label>
-        <div class="grid grid-cols-2 gap-3" :class="compact ? '' : 'sm:col-span-2'">
-          <label>
-            <span :class="label">{{ c.pricing.from }}</span>
-            <input v-model="from" type="date" :min="today || undefined" :class="[field, 'date']" @click="openPicker">
-          </label>
-          <label>
-            <span :class="label">{{ c.pricing.to }}</span>
-            <input v-model="to" type="date" :min="from || today || undefined" :class="[field, 'date']" @click="openPicker">
-          </label>
-        </div>
+        <label>
+          <span :class="label">{{ c.pricing.to }}</span>
+          <input v-model="to" type="date" :min="from || today || undefined" :class="[field, 'date']" @click="openPicker">
+        </label>
       </div>
-
-      <!-- Tier ladder: the active tier lights up -->
-      <div v-if="car.rates" class="mt-6">
-        <p class="text-[0.8125rem] font-semibold">{{ c.pricing.tier }}</p>
-        <ol class="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-4" :class="compact ? 'sm:grid-cols-2' : ''">
-          <li
-            v-for="(t, i) in tiers" :key="i"
-            class="tier rounded-[var(--radius-s)] px-3 py-2.5 ring-1 transition-[background-color,box-shadow,color] duration-[var(--dur-base)]"
-            :class="q && q.tier === i ? 'bg-accent text-on-accent ring-accent' : 'bg-ground text-ink ring-line'"
-          >
-            <span class="block text-[0.75rem] font-medium" :class="q && q.tier === i ? 'opacity-80' : 'text-ink-muted'">{{ tierLabel(i) }}</span>
-            <span class="tnum font-[family-name:var(--font-display)] text-step-1 font-bold">{{ money(car.rates[i]) }}</span>
-          </li>
-        </ol>
-      </div>
-      <p v-else class="mt-6 rounded-[var(--radius-s)] bg-accent-soft px-4 py-3 text-[0.9375rem]">{{ c.pricing.onRequest }}</p>
     </div>
 
-    <!-- Result -->
-    <div class="on-field bg-field text-on-field" :class="compact ? 'p-5 sm:p-6' : 'flex flex-col justify-between p-[clamp(20px,3.5vw,40px)]'" aria-live="polite">
-      <div v-if="!compact" class="flex items-center gap-4">
-        <CarImage :slug="car.slug" alt="" sizes="160px" class="w-32 shrink-0 sm:w-40" />
-        <div class="min-w-0">
-          <p class="text-step-1 font-semibold leading-tight">{{ name }}</p>
-          <p class="mt-1 text-[0.875rem] capitalize text-muted-on-field">{{ car.transmission[lang] }} · {{ car.fuel[lang] }} · {{ car.seats }} <Icon name="users" class="inline size-4 align-[-2px]" /></p>
+    <div :class="compact ? '' : 'grid md:grid-cols-2'">
+      <!-- 2. Daily price list; the row that applies is marked -->
+      <div :class="compact ? 'px-5 pt-5' : 'p-[clamp(18px,3vw,32px)] md:border-r md:border-line'">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="font-semibold">{{ c.pricing.perDay }}</p>
+          <CurrencySwitch />
         </div>
+        <table v-if="car.rates" class="mt-3 w-full text-[0.9375rem]">
+          <caption class="sr-only">{{ c.pricing.table }} — {{ name }}</caption>
+          <tbody>
+            <tr v-for="(t, i) in tiers" :key="i" class="border-b border-line last:border-0" :class="q && q.tier === i ? 'bg-ground font-semibold text-ink' : 'text-ink-muted'" :aria-current="q && q.tier === i ? 'true' : undefined">
+              <th scope="row" class="py-2.5 pl-3 text-left" :class="q && q.tier === i ? 'font-semibold shadow-[inset_3px_0_0_var(--accent)]' : 'font-normal'">{{ tierLabel(i) }}</th>
+              <td class="py-2.5 pr-3 text-right tnum">{{ money(car.rates[i]) }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <p v-else class="mt-3 text-[0.9375rem] text-ink-muted">{{ c.pricing.onRequest }}</p>
       </div>
 
-      <div :class="compact ? '' : 'mt-8'">
+      <!-- 3. Receipt + action -->
+      <div :class="compact ? 'p-5' : 'flex flex-col p-[clamp(18px,3vw,32px)]'" aria-live="polite">
         <template v-if="car.rates && q">
-          <dl class="grid grid-cols-2 gap-4 border-b border-line-on-field pb-5">
-            <div>
-              <dt class="text-[0.8125rem] text-muted-on-field">{{ c.pricing.days }}</dt>
-              <dd class="mt-1 text-step-1 font-semibold tnum">{{ c.search.days(days) }}</dd>
+          <dl class="grid gap-2 text-[0.9375rem]">
+            <div class="flex justify-between gap-4">
+              <dt class="text-ink-muted">{{ c.search.days(days) }} × {{ money(q.perDay) }}</dt>
+              <dd class="tnum">{{ money(q.total) }}</dd>
             </div>
-            <div>
-              <dt class="text-[0.8125rem] text-muted-on-field">{{ c.pricing.perDay }}</dt>
-              <dd class="mt-1 text-step-1 font-semibold tnum">{{ money(q.perDay) }}</dd>
+            <div class="flex justify-between gap-4">
+              <dt class="text-ink-muted">{{ c.pricing.deposit }} <span class="text-[0.8125rem]">({{ c.pricing.depositNote }})</span></dt>
+              <dd class="shrink-0 tnum">{{ c.pricing.depositValue }} {{ money(deposit) }}</dd>
             </div>
           </dl>
-          <div class="pt-5">
-            <p class="text-[0.8125rem] text-muted-on-field">{{ c.pricing.total }}</p>
-            <Transition name="num" mode="out-in">
-              <p :key="`${q.total}-${money(1)}`" class="tnum mt-1 font-[family-name:var(--font-display)] text-[clamp(2.5rem,1.8rem+2.6vw,3.75rem)] font-bold leading-none text-accent">{{ money(q.total) }}</p>
-            </Transition>
-            <p v-if="q.saving > 0" class="mt-3 inline-flex items-center gap-2 rounded-full bg-accent/15 px-3 py-1 text-[0.8125rem] font-medium text-accent">
-              <Icon name="hand-coins" class="size-4" />{{ c.pricing.saving }}: {{ money(q.saving) }}
-            </p>
+          <div class="mt-4 flex items-baseline justify-between gap-4 border-t border-ink pt-4">
+            <p class="font-semibold">{{ c.pricing.total }}</p>
+            <p class="tnum font-[family-name:var(--font-display)] text-step-2 font-semibold leading-none">{{ money(q.total) }}</p>
           </div>
+          <p v-if="q.saving > 0" class="mt-2 text-right text-[0.8125rem] text-ink-muted">{{ c.pricing.saving }}: <span class="tnum text-accent-ink">{{ money(q.saving) }}</span></p>
         </template>
-        <p v-else-if="car.rates" class="text-[0.9375rem] text-muted-on-field">{{ invalid ? c.pricing.invalid : c.pricing.pick }}</p>
-        <p v-else class="text-[0.9375rem] text-muted-on-field">{{ c.pricing.onRequest }}</p>
-
-        <p class="mt-5 flex items-baseline justify-between gap-4 border-t border-line-on-field pt-4 text-[0.9375rem]">
-          <span>{{ c.pricing.deposit }}</span>
-          <span class="text-right"><span class="font-semibold">{{ c.pricing.depositValue }} {{ money(deposit) }}</span> <span class="text-[0.8125rem] text-muted-on-field">· {{ c.pricing.depositNote }}</span></span>
+        <p v-else-if="car.rates" class="text-[0.9375rem] text-ink-muted">{{ invalid ? c.pricing.invalid : c.pricing.pick }}</p>
+        <p v-else class="flex justify-between gap-4 text-[0.9375rem]">
+          <span class="text-ink-muted">{{ c.pricing.deposit }}</span><span class="tnum">{{ c.pricing.depositValue }} {{ money(deposit) }}</span>
         </p>
-      </div>
 
-      <div class="mt-6">
-        <a :href="wa" class="btn btn-accent group min-h-12 w-full text-[1rem]">
-          <Icon name="whatsapp-logo" class="size-5" />{{ car.rates ? c.pricing.cta : c.pricing.ctaAsk }}<Icon name="arrow-right" class="size-4 transition-transform duration-[var(--dur-base)] group-hover:translate-x-1" />
-        </a>
-        <p class="mt-3 text-[0.75rem] leading-snug text-muted-on-field">{{ rateNote }}</p>
+        <div :class="compact ? 'mt-5' : 'mt-6 md:mt-auto md:pt-6'">
+          <a :href="wa" class="btn btn-accent min-h-12 w-full px-4 text-[0.9375rem] min-[400px]:text-[1rem]">
+            <Icon name="whatsapp-logo" class="size-5" />{{ car.rates ? c.pricing.cta : c.pricing.ctaAsk }}
+          </a>
+          <p class="mt-3 text-[0.75rem] leading-snug text-ink-muted">{{ rateNote }}</p>
+        </div>
       </div>
     </div>
   </div>
@@ -150,10 +131,4 @@ const label = 'mb-1.5 block text-[0.8125rem] font-semibold'
 <style scoped>
 .date { cursor: pointer; }
 .date::-webkit-calendar-picker-indicator { opacity: .55; cursor: pointer; }
-@media (prefers-reduced-motion: no-preference) {
-  .num-enter-active, .num-leave-active { transition: opacity 160ms var(--ease-out), transform 220ms var(--ease-out); }
-  .num-enter-from { opacity: 0; transform: translateY(8px); }
-  .num-leave-to { opacity: 0; transform: translateY(-8px); }
-  .tier { transition-property: background-color, box-shadow, color, transform; }
-}
 </style>

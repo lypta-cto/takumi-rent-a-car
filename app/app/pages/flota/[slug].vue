@@ -169,7 +169,7 @@ onBeforeUnmount(() => {
 
       <!-- Enquiry -->
       <section id="upit" ref="enquiry" class="mt-[clamp(56px,7vw,96px)] scroll-mt-[96px] rounded-[var(--radius-l)] bg-surface p-[clamp(20px,4vw,48px)] shadow-[var(--shadow-1)] ring-1 ring-line/70">
-        <div class="grid gap-10 lg:grid-cols-12">
+        <div class="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-12">
           <div class="lg:col-span-4">
             <p class="eyebrow">{{ c.nav.enquire }}</p>
             <h2 class="mt-3 text-step-3 ">{{ c.car.inquire }}</h2>

@@ -25,7 +25,7 @@ const ruleIcons: IconName[] = ['steering-wheel', 'clipboard-text', 'gas-pump', '
           <div class="flex flex-wrap items-center gap-3">
             <CurrencySwitch />
             <span id="duration" class="text-[0.875rem] font-semibold">{{ c.termsPage.duration }}</span>
-            <div class="flex rounded-[var(--radius-s)] bg-surface p-1 shadow-[var(--shadow-1)] ring-1 ring-line/70" role="group" aria-labelledby="duration">
+            <div class="grid w-full grid-cols-2 rounded-[var(--radius-s)] bg-surface p-1 shadow-[var(--shadow-1)] ring-1 ring-line/70 min-[480px]:flex min-[480px]:w-auto" role="group" aria-labelledby="duration">
               <button
                 v-for="(d, i) in c.termsPage.days" :key="d" type="button" :aria-pressed="tier === i"
                 class="min-h-11 whitespace-nowrap rounded-[8px] px-3.5 text-[0.875rem] font-semibold tnum transition-[background-color,color] duration-[var(--dur-fast)] sm:px-4"
