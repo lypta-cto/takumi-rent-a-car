@@ -5,13 +5,14 @@ const { c, lp, lang, contact, waLink } = useSite()
 const tel = computed(() => `tel:${contact.phone.replace(/\s/g, '')}`)
 const viber = computed(() => `viber://chat?number=%2B${contact.whatsapp}`)
 const link = 'inline-flex min-h-10 items-center gap-2 text-on-field/80 transition-colors duration-[var(--dur-fast)] hover:text-accent'
+const bullet = "inline-flex min-h-10 items-center gap-2.5 text-on-field/80 transition-colors duration-[var(--dur-fast)] hover:text-accent before:size-1.5 before:shrink-0 before:rounded-full before:bg-accent before:content-['']"
 const head = 'mb-3 border-b border-line-on-field pb-3 font-[family-name:var(--font-display)] text-step-1 font-semibold text-on-field'
 </script>
 
 <template>
   <footer class="on-field relative overflow-hidden bg-field text-on-field">
     <div class="pointer-events-none absolute -right-40 -top-40 size-[520px] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--accent)_16%,transparent),transparent_65%)]" aria-hidden="true" />
-    <div class="wrap relative grid gap-10 pb-10 pt-[clamp(56px,7vw,96px)] sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+    <div class="wrap relative grid gap-4 pb-10 pt-[clamp(56px,7vw,96px)] sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] [&>*]:rounded-[var(--radius-m)] [&>*]:bg-field-2 [&>*]:p-6 [&>*]:ring-1 [&>*]:ring-line-on-field">
       <div>
         <NuxtLink :to="lp('index')" :aria-label="c.nav.home" class="inline-flex min-h-11 items-center"><Logo size="lg" /></NuxtLink>
         <p class="mt-4 max-w-[34ch] text-[0.9375rem] leading-relaxed text-muted-on-field">{{ c.footer.text }}</p>
@@ -24,17 +25,17 @@ const head = 'mb-3 border-b border-line-on-field pb-3 font-[family-name:var(--fo
       <nav :aria-label="c.nav.footer">
         <p :class="head">{{ c.footer.company }}</p>
         <ul>
-          <li><NuxtLink :to="lp('index')" :class="link">{{ c.nav.homeLink }}</NuxtLink></li>
-          <li><NuxtLink :to="lp('flota')" :class="link">{{ c.nav.fleet }}</NuxtLink></li>
-          <li><NuxtLink :to="lp('kako-funkcionise')" :class="link">{{ c.nav.how }}</NuxtLink></li>
-          <li><NuxtLink :to="lp('uslovi-i-cene')" :class="link">{{ c.nav.terms }}</NuxtLink></li>
-          <li><NuxtLink :to="lp('kontakt')" :class="link">{{ c.nav.contact }}</NuxtLink></li>
+          <li><NuxtLink :to="lp('index')" :class="bullet">{{ c.nav.homeLink }}</NuxtLink></li>
+          <li><NuxtLink :to="lp('flota')" :class="bullet">{{ c.nav.fleet }}</NuxtLink></li>
+          <li><NuxtLink :to="lp('kako-funkcionise')" :class="bullet">{{ c.nav.how }}</NuxtLink></li>
+          <li><NuxtLink :to="lp('uslovi-i-cene')" :class="bullet">{{ c.nav.terms }}</NuxtLink></li>
+          <li><NuxtLink :to="lp('kontakt')" :class="bullet">{{ c.nav.contact }}</NuxtLink></li>
         </ul>
       </nav>
       <div>
         <p :class="head">{{ c.footer.rent }}</p>
         <ul>
-          <li v-for="k in classes" :key="k.id"><NuxtLink :to="lp({ name: 'flota', query: { klasa: k.id } })" :class="link">{{ k[lang] }}</NuxtLink></li>
+          <li v-for="k in classes" :key="k.id"><NuxtLink :to="lp({ name: 'flota', query: { klasa: k.id } })" :class="bullet">{{ k[lang] }}</NuxtLink></li>
         </ul>
       </div>
       <div>
