@@ -42,7 +42,7 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026-06-13_Fru%C5%A1ka_Gora_National_Park_26.jpg",
-    "modified": "cropped to 16:9, resized"
+    "modified": "cropped to 16:9, resized, recompressed"
   },
   {
     "file": "scenes/road-1200.webp",
@@ -51,7 +51,7 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026-06-13_Fru%C5%A1ka_Gora_National_Park_26.jpg",
-    "modified": "cropped to 16:9, resized"
+    "modified": "cropped to 16:9, resized, recompressed"
   },
   {
     "file": "scenes/drive.webp",
@@ -154,11 +154,11 @@
   },
   {
     "file": "scenes/hero.webp",
-    "title": "vehicle driving through empty road",
-    "author": "Raivis Razgals",
+    "title": "White BMW car parked outdoors at dusk",
+    "author": "Rana Singh",
     "license": "Unsplash License",
     "licenseUrl": "https://unsplash.com/license",
-    "sourceUrl": "https://unsplash.com/photos/ostLWBW4hsw",
-    "modified": "cropped to 16:9, resized, licence plate blurred"
+    "sourceUrl": "https://unsplash.com/photos/iNW6rbxrmaU",
+    "modified": "brightened, right edge cropped, extended to the left with a blurred copy for text space, resized"
   }
 ]

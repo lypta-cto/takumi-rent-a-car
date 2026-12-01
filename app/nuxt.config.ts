@@ -5,6 +5,7 @@ import site from './site.config'
 import { carImage, fleet } from './app/data/fleet'
 
 // i18n is opt-in: `npm run enable:i18n -- sr en` installs @nuxtjs/i18n and writes i18n/config.json.
+const pageCache = 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400'
 const i18nFile = new URL('./i18n/config.json', import.meta.url)
 const i18n = existsSync(i18nFile) ? JSON.parse(readFileSync(i18nFile, 'utf8')) : null
 
@@ -69,9 +70,14 @@ export default defineNuxtConfig({
     '/admin': { ssr: false, robots: 'noindex, nofollow', headers: { 'Cache-Control': 'no-store' } },
     '/admin/**': { ssr: false, robots: 'noindex, nofollow', headers: { 'Cache-Control': 'no-store' } },
     '/api/**': { headers: { 'Cache-Control': 'no-store' } },
+    // Public pages: the HTML is the same for every visitor (no cookies, currency is applied in the browser), so the
+    // Vercel CDN may keep it for an hour and serve a stale copy while it refreshes. Every deploy clears this cache.
+    // The CDN keys on the full URL, so /flota?klasa=… filters are cached separately.
+    ...Object.fromEntries(['/', '/flota', '/flota/**', '/kako-funkcionise', '/uslovi-i-cene', '/kontakt', '/en', '/en/**']
+      .map(r => [r, { headers: { 'Cache-Control': pageCache } }])),
     // Photo credits: not a landing page — noindex (follow) and out of the sitemap, in both locales.
-    '/fotografije': { robots: 'noindex, follow' },
-    '/en/photos': { robots: 'noindex, follow' },
+    '/fotografije': { robots: 'noindex, follow', headers: { 'Cache-Control': pageCache } },
+    '/en/photos': { robots: 'noindex, follow', headers: { 'Cache-Control': pageCache } },
     // The /v2 draft of the home page was removed — keep old links working (also in vercel.json).
     '/v2': { redirect: { to: '/', statusCode: 301 } },
     '/v2/**': { redirect: { to: '/', statusCode: 301 } },

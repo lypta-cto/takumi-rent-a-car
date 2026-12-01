@@ -22,10 +22,11 @@ const openFaq = ref<number | null>(0)
   <div>
     <!-- Hero: full-bleed clip with a dark wash from the left; title, action, three facts docked at the foot -->
     <section class="on-photo relative isolate flex min-h-[max(640px,min(100svh,980px))] items-end overflow-hidden bg-field text-on-photo">
-      <div class="hero-media absolute inset-0 -z-10">
-        <Scene :name="heroScene" wash="none" eager position="70% 60%" />
+      <!-- Photo is composed wide with the car on the right: desktop pins the right edge, phones and tablets centre on the car's front -->
+      <div class="hero-media absolute inset-0 -z-10 [--hero-pos:72%_60%] lg:[--hero-pos:100%_60%]">
+        <Scene :name="heroScene" wash="none" eager position="var(--hero-pos)" />
       </div>
-      <div class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,color-mix(in_srgb,var(--wash)_92%,transparent)_0%,color-mix(in_srgb,var(--wash)_74%,transparent)_42%,color-mix(in_srgb,var(--wash)_42%,transparent)_100%)] max-md:bg-[linear-gradient(0deg,color-mix(in_srgb,var(--wash)_92%,transparent)_0%,color-mix(in_srgb,var(--wash)_60%,transparent)_55%,color-mix(in_srgb,var(--wash)_35%,transparent)_100%)]" aria-hidden="true" />
+      <div class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,color-mix(in_srgb,var(--wash)_88%,transparent)_0%,color-mix(in_srgb,var(--wash)_62%,transparent)_36%,color-mix(in_srgb,var(--wash)_12%,transparent)_70%,transparent_100%)] max-md:bg-[linear-gradient(0deg,color-mix(in_srgb,var(--wash)_94%,transparent)_0%,color-mix(in_srgb,var(--wash)_72%,transparent)_50%,color-mix(in_srgb,var(--wash)_20%,transparent)_100%)]" aria-hidden="true" />
       <div class="wrap w-full pb-8 pt-32 sm:pb-10">
         <p class="hero-in inline-flex items-center gap-2.5 rounded-full bg-on-photo/10 py-1.5 pl-2 pr-4 text-[0.8125rem] font-medium tracking-[0.02em] ring-1 ring-on-photo/15 backdrop-blur-md" style="--d: 80ms">
           <span class="flex gap-[3px]" aria-hidden="true"><span v-for="i in 3" :key="i" class="h-3 w-[3px] skew-x-[-18deg] rounded-[1px] bg-accent" /></span>

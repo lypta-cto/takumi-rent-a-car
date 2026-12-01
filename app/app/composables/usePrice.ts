@@ -1,5 +1,5 @@
 import { fleet, tiers, tierIndex, deposit, type Car } from '~/data/fleet'
-import { currencies, formatMoney, isCurrency, type Currency } from '~/data/currency'
+import { currencies, formatMoney, type Currency } from '~/data/currency'
 
 /** Whole rental days between two ISO dates (same day = 1, return before pickup = 0). */
 export function daysBetween(from: string, to: string) {
@@ -8,11 +8,13 @@ export function daysBetween(from: string, to: string) {
   return d < 0 ? 0 : Math.max(1, d)
 }
 
-/** Shared currency choice (cookie, so SSR and client agree) + price helpers for the calculator. */
+/**
+ * Shared currency choice. The server always renders EUR, so every page's HTML is the same for every visitor and the
+ * CDN can cache it (a per-visitor cookie would make each response private). The visitor's saved choice is applied
+ * in the browser after hydration by plugins/currency.client.ts.
+ */
 export function useCurrency() {
-  const currency = useCookie<Currency>('currency', { default: () => 'EUR', sameSite: 'lax', maxAge: 60 * 60 * 24 * 365 })
-  if (!isCurrency(currency.value)) currency.value = 'EUR'
-  return currency
+  return useState<Currency>('currency', () => 'EUR')
 }
 
 export function usePrice() {
