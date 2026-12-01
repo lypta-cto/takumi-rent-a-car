@@ -140,3 +140,25 @@ a, button, summary, label { touch-action: manipulation; }
   select.field { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5l3 3 3-3' stroke='%2362656A' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0 center; padding-right: 1.25rem; }
   input.field::-webkit-calendar-picker-indicator { opacity: .55; cursor: pointer; }
 }
+
+/* /v2 draft (bydrive layout): token overrides scoped to layouts/v2.vue — the live pages keep v2 Horizone tokens. */
+.v2 {
+  --ink-muted: #5E7179;
+  --surface: #F2F2F2;
+  --line: #E2E4E7;
+  --font-stretch-display: 100%;
+  --font-weight-display: 800;
+  --font-weight-strong: 700;
+  --tracking-display: -0.022em;
+  --leading-display: 1.18;
+  --step-3: clamp(1.75rem, 1.45rem + 1.2vw, 2.25rem);
+  --step-5: clamp(2.25rem, 1.4rem + 3.4vw, 3.75rem);
+  --radius-m: 12px;
+  --radius-l: 12px;
+}
+@layer components {
+  .v2 .btn { border-radius: var(--radius-s); font-weight: 700; font-size: .875rem; }
+}
+@layer base {
+  .v2 h3 { font-weight: var(--font-weight-display); }
+}

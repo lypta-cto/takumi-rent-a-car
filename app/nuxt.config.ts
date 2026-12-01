@@ -45,12 +45,14 @@ export default defineNuxtConfig({
   routeRules: {
     '/fotografije': { robots: 'noindex, follow' },
     '/en/photos': { robots: 'noindex, follow' },
+    '/v2': { robots: 'noindex, follow' },
+    '/en/v2': { robots: 'noindex, follow' },
   },
 
   // Static pages come from the router (with sr/en alternates); car detail pages are listed here with explicit
   // alternates — `_i18nTransform` ignores the custom /en/fleet path from definePageMeta.
   sitemap: {
-    exclude: ['/fotografije', '/en/photos'],
+    exclude: ['/fotografije', '/en/photos', '/v2', '/en/v2'],
     urls: fleet.flatMap((car) => {
       const sr = `/flota/${car.slug}`
       const en = `/en/fleet/${car.slug}`

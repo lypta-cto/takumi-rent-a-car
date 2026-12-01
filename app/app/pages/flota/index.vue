@@ -8,9 +8,18 @@ usePageSeo({ title: c.value.fleetPage.title, description: c.value.fleetPage.text
 const route = useRoute()
 const router = useRouter()
 const active = computed(() => (route.query.klasa as string) || '')
+// Free-text search from the /v2 hero (?q=lexus, ?q=suv, ?q=hibrid): brand, model, class, fuel, gearbox.
+const q = computed(() => String(route.query.q ?? '').trim())
+const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj')
+const matches = (f: (typeof fleet)[number]) => {
+  if (!q.value) return true
+  const hay = norm([f.brand, f.model, className(f.class), f.class, f.fuel.sr, f.fuel.en, f.transmission.sr, f.transmission.en, f.shape].join(' '))
+  return norm(q.value).split(/\s+/).every(w => hay.includes(w))
+}
+const clearQ = () => router.replace({ query: active.value ? { klasa: active.value } : {} })
 const sort = ref(0) // 0 recommended (data order) · 1 price ↑ · 2 price ↓
 const cars = computed(() => {
-  const list = active.value ? fleet.filter(f => f.class === active.value) : [...fleet]
+  const list = (active.value ? fleet.filter(f => f.class === active.value) : [...fleet]).filter(matches)
   if (sort.value) list.sort((a, b) => ((a.priceFrom ?? 999) - (b.priceFrom ?? 999)) * (sort.value === 1 ? 1 : -1))
   return list
 })
@@ -29,7 +38,7 @@ onMounted(() => {
 })
 onBeforeUnmount(() => io?.disconnect())
 function setClass(id: string) {
-  router.replace({ query: id ? { klasa: id } : {} })
+  router.replace({ query: { ...(id ? { klasa: id } : {}), ...(q.value ? { q: q.value } : {}) } })
   if (stuck.value && sentinel.value) {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     window.scrollTo({ top: sentinel.value.getBoundingClientRect().top + window.scrollY, behavior: reduce ? 'auto' : 'smooth' })
@@ -42,6 +51,10 @@ const carLink = (slug: string) => lp({ name: 'flota-slug', params: { slug } })
   <div class="wrap pt-[clamp(32px,5vw,64px)]">
     <SectionHead :title="c.fleetPage.title" :text="c.fleetPage.text" level="h1" />
 
+    <p v-if="q" class="mt-6 inline-flex items-center gap-2 rounded-full bg-surface py-1 pl-4 pr-1 text-[0.875rem]" role="status">
+      {{ c.home.searchFor }} <strong>„{{ q }}”</strong>
+      <button type="button" class="inline-flex min-h-9 items-center rounded-full px-3 font-medium hover:bg-ground" @click="clearQ">{{ c.home.searchClear }} ×</button>
+    </p>
     <div ref="sentinel" class="mt-8 h-px" aria-hidden="true" />
     <div
       class="sticky top-0 z-20 -mx-[var(--gutter)] border-b bg-ground px-[var(--gutter)] py-2.5 transition-colors duration-[var(--dur-fast)]"
