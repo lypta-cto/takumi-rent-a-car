@@ -11,7 +11,7 @@ colors:
   line: "#E0DED6"
   accent: "#C9A04A"        # zlato iz logotipa — SAMO kao podloga, tekst na njoj je on-accent
   on-accent: "#0F1C36"
-  accent-ink: "#84631C"    # zlato kao tekst na svetlom (4.9:1) — cene, eyebrow
+  accent-ink: "#80601B"    # zlato kao tekst na svetlom (4.9:1) — cene, eyebrow
   accent-soft: "#F1E6CB"   # pločice ikona, pod ispod vozila
   field: "#0F1C36"         # teget sekcije, header, footer (vizit karta)
   field-2: "#18294A"       # kartice na tegetu
