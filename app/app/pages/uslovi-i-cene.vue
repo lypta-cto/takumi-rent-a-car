@@ -41,25 +41,25 @@ const ruleIcons: IconName[] = ['steering-wheel', 'clipboard-text', 'gas-pump', '
             <caption class="sr-only">{{ c.pricing.table }}</caption>
             <thead>
               <tr class="border-b border-line text-[0.8125rem] text-ink-muted">
-                <th scope="col" class="px-4 py-3.5 font-semibold sm:px-6">{{ c.pricing.car }}</th>
+                <th scope="col" class="py-3.5 pl-3 pr-2 font-semibold min-[360px]:px-4 sm:px-6">{{ c.pricing.car }}</th>
                 <th
                   v-for="(d, i) in c.termsPage.days" :key="d" scope="col"
-                  class="tnum px-3 py-3.5 text-right font-semibold transition-colors duration-[var(--dur-fast)] sm:px-5"
+                  class="tnum whitespace-nowrap px-3 py-3.5 text-right font-semibold transition-colors duration-[var(--dur-fast)] sm:px-5"
                   :class="[tier === i ? 'bg-accent-soft text-ink' : '', tier === i ? '' : 'max-sm:hidden']"
                 >{{ d }}</th>
               </tr>
             </thead>
             <tbody>
               <tr v-for="f in fleet" :key="f.slug" class="group border-b border-line last:border-0">
-                <th scope="row" class="px-4 py-2.5 font-normal sm:px-6">
-                  <NuxtLink :to="lp({ name: 'flota-slug', params: { slug: f.slug } })" class="flex items-center gap-3 sm:gap-4">
-                    <CarImage :slug="f.slug" alt="" sizes="96px" class="w-16 shrink-0 transition-transform duration-[var(--dur-base)] ease-[var(--ease-out)] group-hover:-translate-x-1 sm:w-24" />
+                <th scope="row" class="py-2.5 pl-3 pr-2 font-normal min-[360px]:px-4 sm:px-6">
+                  <NuxtLink :to="lp({ name: 'flota-slug', params: { slug: f.slug } })" class="flex items-center gap-2.5 min-[360px]:gap-3 sm:gap-4">
+                    <CarImage :slug="f.slug" alt="" sizes="96px" class="w-12 shrink-0 transition-transform duration-[var(--dur-base)] ease-[var(--ease-out)] group-hover:-translate-x-1 min-[360px]:w-16 sm:w-24" />
                     <span class="leading-tight"><span class="block font-semibold group-hover:text-accent-ink">{{ f.brand }} {{ f.model }}</span><span class="text-[0.8125rem] capitalize text-ink-muted">{{ f.year }} · {{ f.transmission[lang] }}</span></span>
                   </NuxtLink>
                 </th>
                 <td
                   v-for="(d, i) in c.termsPage.days" :key="d"
-                  class="tnum px-3 py-2.5 text-right transition-colors duration-[var(--dur-fast)] sm:px-5"
+                  class="tnum whitespace-nowrap px-3 py-2.5 text-right transition-colors duration-[var(--dur-fast)] sm:px-5"
                   :class="[tier === i ? 'bg-accent-soft/60' : '', tier === i ? '' : 'max-sm:hidden']"
                 >
                   <span v-if="f.rates" class="font-[family-name:var(--font-display)] text-step-1 font-bold" :class="tier === i ? 'text-accent-ink' : ''">{{ eur(f.rates[i]!) }}</span>

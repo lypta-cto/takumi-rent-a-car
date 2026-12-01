@@ -21,20 +21,26 @@ const isWeekend = (iso: string) => [0, 6].includes(new Date(`${iso}T00:00:00Z`).
 const bookings = ref<Booking[]>([])
 const agenda = ref<Booking[]>([])
 const loading = ref(false)
+const loaded = ref(false)
 const failed = ref(false)
 
+// Paging quickly starts several loads; only the latest one may write the board.
+let seq = 0
 async function load() {
+  const my = ++seq
   loading.value = true; failed.value = false
   try {
     const [grid, next] = await Promise.all([
       api<Booking[]>('/api/admin/bookings', { query: { from: start.value, to: end.value } }),
       api<Booking[]>('/api/admin/bookings', { query: { from: today, to: addDays(today, 60) } }),
     ])
+    if (my !== seq) return
     bookings.value = grid
     agenda.value = next
+    loaded.value = true
   }
-  catch { failed.value = true }
-  finally { loading.value = false }
+  catch { if (my === seq) failed.value = true }
+  finally { if (my === seq) loading.value = false }
 }
 watch([start, () => props.reload], load, { immediate: true })
 
@@ -68,7 +74,7 @@ const range = computed(() => `${fmtShort(start.value)} – ${fmtShort(end.value)
     <dl class="grid grid-cols-3 gap-2 sm:gap-3">
       <div v-for="s in [{ k: 'Preuzimanja danas', v: pickups.length }, { k: 'Vraćanja danas', v: returns.length }, { k: 'Slobodno danas', v: `${freeToday} / ${adminCars.length}` }]" :key="s.k" class="rounded-[var(--radius-m)] bg-surface p-3 ring-1 ring-line/70 sm:p-4">
         <dt class="text-[0.75rem] text-ink-muted sm:text-[0.8125rem]">{{ s.k }}</dt>
-        <dd class="mt-1 text-step-1 font-semibold tnum">{{ s.v }}</dd>
+        <dd class="mt-1 text-step-1 font-semibold tnum">{{ loaded ? s.v : '–' }}</dd>
       </div>
     </dl>
 
@@ -89,7 +95,7 @@ const range = computed(() => `${fmtShort(start.value)} – ${fmtShort(end.value)
       </div>
 
       <div class="overflow-x-auto" :class="{ 'opacity-60': loading }">
-        <div class="board min-w-[980px]">
+        <div class="board min-w-[940px] sm:min-w-[980px]">
           <!-- Day header -->
           <div class="row border-b border-line">
             <div class="car sticky left-0 z-10 bg-surface" />
@@ -101,9 +107,9 @@ const range = computed(() => `${fmtShort(start.value)} – ${fmtShort(end.value)
           </div>
           <!-- Car rows -->
           <div v-for="car in adminCars" :key="car.slug" class="row border-b border-line last:border-0">
-            <div class="car sticky left-0 z-10 flex flex-col justify-center bg-surface px-3 py-2">
-              <span class="truncate text-[0.875rem] font-semibold">{{ car.name }}</span>
-              <span class="text-[0.75rem] text-ink-muted">{{ car.year }}</span>
+            <div class="car sticky left-0 z-10 flex flex-col justify-center bg-surface px-2.5 py-1.5 sm:px-3 sm:py-2">
+              <span class="line-clamp-2 text-[0.8125rem] font-semibold leading-tight sm:truncate sm:text-[0.875rem] sm:leading-normal">{{ car.name }}</span>
+              <span class="hidden text-[0.75rem] text-ink-muted sm:block">{{ car.year }}</span>
             </div>
             <div class="days">
               <button
@@ -125,7 +131,10 @@ const range = computed(() => `${fmtShort(start.value)} – ${fmtShort(end.value)
           </div>
         </div>
       </div>
-      <p v-if="failed" class="border-t border-line p-4 text-[0.875rem] text-danger">Podaci nisu učitani. Osvežite stranicu.</p>
+      <p v-if="failed" class="border-t border-line p-4 text-[0.875rem] text-danger" role="alert">
+        Podaci nisu učitani. Proverite internet vezu.
+        <button type="button" class="ml-1 min-h-11 font-semibold underline underline-offset-4" @click="load">Pokušaj ponovo</button>
+      </p>
       <p class="border-t border-line px-4 py-3 text-[0.8125rem] text-ink-muted">Kliknite na prazan dan da dodate termin za to vozilo, ili na traku da je izmenite.</p>
     </section>
 
@@ -142,19 +151,20 @@ const range = computed(() => `${fmtShort(start.value)} – ${fmtShort(end.value)
           </button>
         </li>
       </ul>
-      <p v-else-if="!loading" class="mt-3 rounded-[var(--radius-m)] bg-surface p-4 text-[0.9375rem] text-ink-muted ring-1 ring-line/70">Nema zakazanih termina.</p>
+      <p v-else-if="loaded" class="mt-3 rounded-[var(--radius-m)] bg-surface p-4 text-[0.9375rem] text-ink-muted ring-1 ring-line/70">Nema zakazanih termina.</p>
     </section>
   </div>
 </template>
 
 <style scoped>
-.row { display: grid; grid-template-columns: 168px minmax(0, 1fr); }
+.row { display: grid; grid-template-columns: 116px minmax(0, 1fr); }
+@media (min-width: 640px) { .row { grid-template-columns: 168px minmax(0, 1fr); } }
 .days { display: grid; grid-template-columns: repeat(28, minmax(0, 1fr)); }
 .car { box-shadow: 1px 0 0 var(--line); }
 .cell { transition: background-color var(--dur-fast); }
 .cell:hover { background: var(--accent-soft); }
 .cell.today { box-shadow: inset 2px 0 0 var(--accent); }
-.nav-btn { display: inline-flex; min-height: 40px; min-width: 40px; align-items: center; justify-content: center; border-radius: var(--radius-s); }
+.nav-btn { display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; justify-content: center; border-radius: var(--radius-s); }
 .nav-btn:hover { background: var(--ground); }
 .blocked { background-image: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--ink) 14%, transparent) 5px 7px); }
 .bar:focus-visible, .cell:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }

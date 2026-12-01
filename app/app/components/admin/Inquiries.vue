@@ -12,22 +12,34 @@ const items = ref<Inquiry[]>([])
 const loading = ref(false)
 const failed = ref(false)
 const open = ref<number | null>(null)
+const loaded = ref(false)
+const saved = ref<number | null>(null) // enquiry whose note was just saved ("Sačuvano" for a moment)
+let savedTimer: ReturnType<typeof setTimeout> | undefined
 
+// A quick tab switch can start two loads; only the latest one may write the list.
+let seq = 0
 async function load() {
+  const my = ++seq
   loading.value = true; failed.value = false
   try {
     const r = await api<{ items: Inquiry[], newCount: number }>('/api/admin/inquiries', { query: filter.value === 'all' ? {} : { status: filter.value } })
+    if (my !== seq) return
     items.value = r.items
     emit('count', r.newCount)
   }
-  catch { failed.value = true }
-  finally { loading.value = false }
+  catch { if (my === seq) failed.value = true }
+  finally { if (my === seq) { loading.value = false; loaded.value = true } }
 }
 watch([filter, () => props.reload], load, { immediate: true })
 
 async function patch(i: Inquiry, body: Partial<Pick<Inquiry, 'status' | 'admin_note'>>) {
   try {
     Object.assign(i, await api<Inquiry>(`/api/admin/inquiries/${i.id}`, { method: 'PATCH', body }))
+    if ('admin_note' in body) {
+      saved.value = i.id
+      clearTimeout(savedTimer)
+      savedTimer = setTimeout(() => { saved.value = null }, 2500)
+    }
     if ('status' in body) await load()
   }
   catch { alert('Čuvanje nije uspelo.') }
@@ -35,9 +47,10 @@ async function patch(i: Inquiry, body: Partial<Pick<Inquiry, 'status' | 'admin_n
 
 function book(i: Inquiry) {
   emit('book', {
-    car_slug: i.car_slug ?? undefined, date_from: i.date_from ?? undefined, date_to: i.date_to ?? undefined,
+    car_slug: i.car_slug ?? '', date_from: i.date_from ?? undefined, date_to: i.date_to ?? undefined,
     kind: 'booking', name: i.name, phone: i.phone, price_total: i.quote_total, inquiry_id: i.id,
-    note: [i.location, i.note].filter(Boolean).join(' · ') || null,
+    // A class-only enquiry has no car yet: the requested class goes into the note so the owner sees it while picking one.
+    note: [!i.car_slug && className(i.car_class) ? `Klasa: ${className(i.car_class)}` : null, i.location, i.note].filter(Boolean).join(' · ') || null,
   })
 }
 
@@ -50,21 +63,26 @@ const pill: Record<InquiryStatus, string> = {
   declined: 'bg-line text-ink-muted',
 }
 const what = (i: Inquiry) => i.car_slug ? carName(i.car_slug) : (className(i.car_class) ? `Klasa: ${className(i.car_class)}` : 'Bilo koje vozilo')
-const nights = (i: Inquiry) => (i.date_from && i.date_to ? diffDays(i.date_from, i.date_to) : 0)
+// Same rule as the site's calculator: a same-day return counts as one day.
+const nights = (i: Inquiry) => (i.date_from && i.date_to ? Math.max(1, diffDays(i.date_from, i.date_to)) : 0)
 </script>
 
 <template>
   <div>
-    <div class="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1" role="tablist" aria-label="Status upita">
+    <div class="flex flex-wrap gap-1.5" role="group" aria-label="Status upita">
       <button
-        v-for="[k, l] in tabs" :key="k" type="button" role="tab" :aria-selected="filter === k"
-        class="min-h-10 shrink-0 rounded-full px-4 text-[0.875rem] font-semibold"
+        v-for="[k, l] in tabs" :key="k" type="button" :aria-pressed="filter === k"
+        class="min-h-11 shrink-0 rounded-full px-4 text-[0.875rem] font-semibold"
         :class="filter === k ? 'bg-ink text-ground' : 'bg-surface text-ink-muted ring-1 ring-line hover:text-ink'"
         @click="filter = k"
       >{{ l }}</button>
     </div>
 
-    <p v-if="failed" class="mt-4 text-[0.875rem] text-danger">Upiti nisu učitani. Osvežite stranicu.</p>
+    <p v-if="failed" class="mt-4 rounded-[var(--radius-m)] bg-surface p-5 text-[0.9375rem] text-danger ring-1 ring-line/70" role="alert">
+      Upiti nisu učitani. Proverite internet vezu.
+      <button type="button" class="ml-1 min-h-11 font-semibold underline underline-offset-4" @click="load">Pokušaj ponovo</button>
+    </p>
+    <p v-else-if="!loaded" class="mt-4 p-5 text-[0.9375rem] text-ink-muted">Učitavanje…</p>
     <p v-else-if="!loading && !items.length" class="mt-4 rounded-[var(--radius-m)] bg-surface p-5 text-[0.9375rem] text-ink-muted ring-1 ring-line/70">Nema upita u ovoj grupi.</p>
 
     <ul class="mt-4 grid gap-2" :class="{ 'opacity-60': loading }">
@@ -93,10 +111,10 @@ const nights = (i: Inquiry) => (i.date_from && i.date_to ? diffDays(i.date_from,
           </dl>
           <div class="grid content-start gap-3">
             <div class="flex flex-wrap gap-2">
-              <a v-if="i.phone" :href="`https://wa.me/${phoneDigits(i.phone)}`" target="_blank" rel="noopener" class="btn btn-light min-h-10"><Icon name="whatsapp-logo" class="size-4 text-success" />WhatsApp</a>
-              <a v-if="i.phone" :href="`tel:+${phoneDigits(i.phone)}`" class="btn btn-light min-h-10"><Icon name="phone" class="size-4" />Pozovi</a>
-              <button v-if="!i.booking_id" type="button" class="btn btn-accent min-h-10" @click="book(i)"><Icon name="calendar-check" class="size-4" />Napravi rezervaciju</button>
-              <span v-else class="inline-flex min-h-10 items-center gap-1.5 text-[0.875rem] font-semibold text-success"><Icon name="check-circle" class="size-4" />Rezervacija napravljena</span>
+              <a v-if="i.phone" :href="`https://wa.me/${phoneDigits(i.phone)}`" target="_blank" rel="noopener" class="btn btn-light min-h-11"><Icon name="whatsapp-logo" class="size-4 text-success" />WhatsApp</a>
+              <a v-if="i.phone" :href="`tel:+${phoneDigits(i.phone)}`" class="btn btn-light min-h-11"><Icon name="phone" class="size-4" />Pozovi</a>
+              <button v-if="!i.booking_id" type="button" class="btn btn-accent min-h-11" @click="book(i)"><Icon name="calendar-check" class="size-4" />Napravi rezervaciju</button>
+              <span v-else class="inline-flex min-h-11 items-center gap-1.5 text-[0.875rem] font-semibold text-success"><Icon name="check-circle" class="size-4" />Rezervacija napravljena</span>
             </div>
             <label class="block">
               <span class="mb-1 block text-[0.8125rem] font-medium text-ink-muted">Status</span>
@@ -105,7 +123,7 @@ const nights = (i: Inquiry) => (i.date_from && i.date_to ? diffDays(i.date_from,
               </select>
             </label>
             <label class="block">
-              <span class="mb-1 block text-[0.8125rem] font-medium text-ink-muted">Interna beleška (vidi se samo ovde)</span>
+              <span class="mb-1 flex items-baseline justify-between gap-3 text-[0.8125rem] font-medium text-ink-muted">Interna beleška (vidi se samo ovde)<span v-if="saved === i.id" class="inline-flex items-center gap-1 text-success" role="status"><Icon name="check-circle" class="size-3.5 self-center" />Sačuvano</span></span>
               <textarea :value="i.admin_note ?? ''" rows="2" class="block w-full rounded-[var(--radius-s)] border border-line bg-surface px-3 py-2 text-[0.9375rem]" @change="patch(i, { admin_note: ($event.target as HTMLTextAreaElement).value })" />
             </label>
           </div>

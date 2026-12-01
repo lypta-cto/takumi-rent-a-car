@@ -12,7 +12,7 @@ const copy = computed(() => is404.value
 
 // app.vue (title template, <html lang>) does not wrap the error page, so set both here.
 useHead({
-  title: () => `${copy.value.title} · Takumi Rent a Car`,
+  title: () => `${copy.value.title.replace(/\.$/, '')} · Takumi Rent a Car`,
   htmlAttrs: { lang: () => (lang.value === 'en' ? 'en' : 'sr-Latn-RS') },
   meta: [{ name: 'robots', content: 'noindex, follow' }],
 })

@@ -13,7 +13,7 @@ const returnIcons: IconName[] = ['map-pin', 'clock', 'clipboard-text', 'gas-pump
       <dl class="mt-10 grid max-w-[640px] grid-cols-3 gap-2">
         <div v-for="f in c.how.facts" :key="f.l" class="flex flex-col rounded-[var(--radius-s)] bg-wash/45 p-3 ring-1 ring-on-photo/12 backdrop-blur-md sm:p-4">
           <dt class="order-last mt-1.5 text-[0.8125rem] leading-snug text-on-photo/75">{{ f.l }}</dt>
-          <dd class="tnum font-[family-name:var(--font-display)] text-step-3 font-bold leading-none text-accent">{{ f.v }}</dd>
+          <dd class="tnum whitespace-nowrap font-[family-name:var(--font-display)] text-step-2 font-bold leading-none text-accent min-[400px]:text-step-3">{{ f.v }}</dd>
         </div>
       </dl>
     </PageHero>

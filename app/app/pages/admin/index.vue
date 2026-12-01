@@ -35,7 +35,9 @@ async function login() {
   }
   catch (e) {
     const code = (e as { statusCode?: number }).statusCode
-    loginError.value = code === 401 ? 'Pogrešna lozinka.' : 'Prijava trenutno ne radi (server nije podešen).'
+    loginError.value = code === 401
+      ? 'Pogrešna lozinka.'
+      : code === 503 ? 'Prijava trenutno ne radi (server nije podešen).' : 'Prijava nije uspela. Proverite internet vezu i pokušajte ponovo.'
   }
   finally { loggingIn.value = false }
 }
@@ -57,8 +59,8 @@ function openBooking(b: Partial<Booking> = {}) { dialog.value?.open(b) }
           <span class="hidden text-[0.875rem] text-muted-on-field sm:inline">Upiti i raspoloživost</span>
         </span>
         <div v-if="authed" class="flex items-center gap-2">
-          <NuxtLink to="/" class="hidden min-h-10 items-center px-2 text-[0.875rem] text-muted-on-field hover:text-on-field sm:inline-flex">Sajt</NuxtLink>
-          <button type="button" class="min-h-10 rounded-[var(--radius-s)] px-3 text-[0.875rem] font-semibold ring-1 ring-line-on-field hover:bg-field-2" @click="logout">Odjava</button>
+          <NuxtLink to="/" class="hidden min-h-11 items-center px-2 text-[0.875rem] text-muted-on-field hover:text-on-field sm:inline-flex">Sajt</NuxtLink>
+          <button type="button" class="min-h-11 rounded-[var(--radius-s)] px-3 text-[0.875rem] font-semibold ring-1 ring-line-on-field hover:bg-field-2" @click="logout">Odjava</button>
         </div>
       </div>
     </header>
@@ -100,7 +102,7 @@ function openBooking(b: Partial<Booking> = {}) { dialog.value?.open(b) }
 </template>
 
 <style scoped>
-.tab { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 7px; font-size: 0.9375rem; font-weight: 600; color: var(--ink-muted); }
+.tab { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 7px; font-size: 0.9375rem; font-weight: 600; color: var(--ink-muted); }
 .tab:hover { color: var(--ink); }
 .tab.on { background: var(--ink); color: var(--ground); }
 </style>

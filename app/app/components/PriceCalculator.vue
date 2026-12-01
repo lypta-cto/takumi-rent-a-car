@@ -8,7 +8,7 @@ import { currencies as rates } from '~/data/currency'
 // `car` fixes the vehicle (car page); `compact` stacks everything for a narrow column.
 const props = withDefaults(defineProps<{ car?: string, compact?: boolean }>(), { car: undefined, compact: false })
 const { c, lang, waLink, fmtDate } = useSite()
-const { money, quote, tierLabel, tiers, deposit, priced } = usePrice()
+const { money, quote, tierLabel, tiers, deposit, priced, currency } = usePrice()
 
 const slug = ref(props.car ?? priced[0]?.slug ?? fleet[0]!.slug)
 watch(() => props.car, v => { if (v) slug.value = v })
@@ -32,9 +32,26 @@ const days = computed(() => daysBetween(from.value, to.value))
 const invalid = computed(() => !!from.value && !!to.value && Date.parse(to.value) < Date.parse(from.value))
 const q = computed(() => quote(car.value, days.value))
 
+// RSD / USD are rounded per day first, so "days × per day = total" also adds up in those currencies
+// (rounding the converted total separately could be off by a few dinars / a dollar). EUR is unchanged.
+const perDayUnit = (eur: number) => {
+  const r = rates[currency.value].rate
+  const step = currency.value === 'RSD' ? 10 : 1
+  return Math.round(eur * r / step) * step / r
+}
+const shown = computed(() => {
+  if (!car.value.rates || !q.value) return null
+  const n = days.value
+  return {
+    perDay: money(q.value.perDay),
+    total: money(perDayUnit(q.value.perDay) * n),
+    saving: money((perDayUnit(car.value.rates[0]) - perDayUnit(q.value.perDay)) * n),
+  }
+})
+
 const wa = computed(() => {
-  if (!car.value.rates || !q.value) return waLink(c.value.car.message(name.value))
-  return waLink(c.value.pricing.message(name.value, fmtDate(from.value), fmtDate(to.value), c.value.search.days(days.value), money(q.value.perDay), money(q.value.total)))
+  if (!car.value.rates || !q.value || !shown.value) return waLink(c.value.car.message(name.value))
+  return waLink(c.value.pricing.message(name.value, fmtDate(from.value), fmtDate(to.value), c.value.search.days(days.value), shown.value.perDay, shown.value.total))
 })
 // Availability from the owner's dashboard: which cars are taken in the picked range. Fails quietly (no line shown).
 const busy = ref<string[] | null>(null)
@@ -94,7 +111,7 @@ const label = 'mb-1.5 block text-[0.8125rem] font-medium text-ink-muted'
         </label>
         <label>
           <span :class="label">{{ c.pricing.to }}</span>
-          <input v-model="to" type="date" :min="from || today || undefined" :class="[field, 'date']" @click="openPicker">
+          <input v-model="to" type="date" :min="from || today || undefined" :aria-invalid="invalid || undefined" :class="[field, 'date', invalid ? 'border-danger!' : '']" @click="openPicker">
         </label>
       </div>
       <p v-if="busy" class="flex items-start gap-2 text-[0.875rem]" :class="[compact ? '' : 'md:col-span-3', taken ? 'text-danger' : 'text-success']" role="status">
@@ -123,11 +140,11 @@ const label = 'mb-1.5 block text-[0.8125rem] font-medium text-ink-muted'
 
       <!-- 3. Receipt + action -->
       <div :class="compact ? 'p-5' : 'flex flex-col p-[clamp(18px,3vw,32px)]'" aria-live="polite">
-        <template v-if="car.rates && q">
+        <template v-if="car.rates && q && shown">
           <dl class="grid gap-2 text-[0.9375rem]">
             <div class="flex justify-between gap-4">
-              <dt class="text-ink-muted">{{ c.search.days(days) }} × {{ money(q.perDay) }}</dt>
-              <dd class="tnum">{{ money(q.total) }}</dd>
+              <dt class="text-ink-muted">{{ c.search.days(days) }} × {{ shown.perDay }}</dt>
+              <dd class="tnum">{{ shown.total }}</dd>
             </div>
             <div class="flex justify-between gap-4">
               <dt class="text-ink-muted">{{ c.pricing.deposit }} <span class="text-[0.8125rem]">({{ c.pricing.depositNote }})</span></dt>
@@ -136,17 +153,17 @@ const label = 'mb-1.5 block text-[0.8125rem] font-medium text-ink-muted'
           </dl>
           <div class="mt-4 flex items-baseline justify-between gap-4 border-t border-ink pt-4">
             <p class="font-semibold">{{ c.pricing.total }}</p>
-            <p class="tnum font-[family-name:var(--font-display)] text-step-2 font-semibold leading-none">{{ money(q.total) }}</p>
+            <p class="tnum font-[family-name:var(--font-display)] text-step-2 font-semibold leading-none">{{ shown.total }}</p>
           </div>
-          <p v-if="q.saving > 0" class="mt-2 text-right text-[0.8125rem] text-ink-muted">{{ c.pricing.saving }}: <span class="tnum text-accent-ink">{{ money(q.saving) }}</span></p>
+          <p v-if="q.saving > 0" class="mt-2 text-right text-[0.8125rem] text-ink-muted">{{ c.pricing.saving }}: <span class="tnum text-accent-ink">{{ shown.saving }}</span></p>
         </template>
-        <p v-else-if="car.rates" class="text-[0.9375rem] text-ink-muted">{{ invalid ? c.pricing.invalid : c.pricing.pick }}</p>
+        <p v-else-if="car.rates" class="text-[0.9375rem]" :class="invalid ? 'text-danger' : 'text-ink-muted'">{{ invalid ? c.pricing.invalid : c.pricing.pick }}</p>
         <p v-else class="flex justify-between gap-4 text-[0.9375rem]">
           <span class="text-ink-muted">{{ c.pricing.deposit }}</span><span class="tnum">{{ c.pricing.depositValue }} {{ money(deposit) }}</span>
         </p>
 
         <div :class="compact ? 'mt-5' : 'mt-6 md:mt-auto md:pt-6'">
-          <a :href="wa" @click="logEnquiry" class="btn btn-accent min-h-12 w-full px-4 text-[0.9375rem] min-[400px]:text-[1rem]">
+          <a :href="wa" @click="logEnquiry" class="btn btn-accent min-h-12 w-full px-3 text-[0.875rem] min-[360px]:px-4 min-[360px]:text-[0.9375rem] min-[400px]:text-[1rem]">
             <Icon name="whatsapp-logo" class="size-5" />{{ car.rates ? c.pricing.cta : c.pricing.ctaAsk }}
           </a>
           <p class="mt-3 text-[0.75rem] leading-snug text-ink-muted">{{ rateNote }}</p>

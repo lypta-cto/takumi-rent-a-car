@@ -14,7 +14,7 @@ const icons: IconName[] = ['chat-circle-dots', 'seal-check', 'airplane-landing',
     >
       <div class="flex items-start justify-between">
         <span class="step-icon flex size-14 items-center justify-center rounded-[14px] bg-accent-soft text-accent-ink"><Icon :name="icons[i] ?? 'check-circle'" class="size-7" /></span>
-        <span class="tnum font-[family-name:var(--font-display)] text-[2.5rem] font-bold leading-none text-line">{{ String(i + 1).padStart(2, '0') }}</span>
+        <span class="tnum font-[family-name:var(--font-display)] text-[2.5rem] font-bold leading-none text-line" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
       </div>
       <h3 class="mt-6 text-step-1 font-semibold">{{ s.title }}</h3>
       <p class="mt-2 text-[0.9375rem] text-ink-muted">{{ s.text }}</p>

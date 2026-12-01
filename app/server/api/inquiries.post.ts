@@ -22,7 +22,8 @@ export default defineEventHandler(async (event) => {
 
   // Price is recomputed here from the price list — never taken from the browser.
   const car = carSlug ? fleet.find(f => f.slug === carSlug) : undefined
-  const days = from && to ? Math.round((Date.parse(to) - Date.parse(from)) / 86400000) : 0
+  // Same rule as the site's calculator (daysBetween): a same-day return counts as one day.
+  const days = from && to ? Math.max(1, Math.round((Date.parse(to) - Date.parse(from)) / 86400000)) : 0
   const total = car?.rates && days > 0 ? car.rates[tierIndex(days)] * days : null
 
   const [row] = await q<{ id: number }>(

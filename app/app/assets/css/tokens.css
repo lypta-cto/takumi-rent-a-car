@@ -8,7 +8,7 @@
   --line: #E0DED6;
   --accent: #C9A04A;             /* brass from the logo — fills only, ink text on it */
   --on-accent: #0F1C36;
-  --accent-ink: #84631C;         /* brass as text on light grounds, 4.9:1 */
+  --accent-ink: #80601B;         /* brass as text on light grounds: 5.2:1 on ground, 4.7:1 on accent-soft (was #84631C, 4.47 there) */
   --accent-soft: #F1E6CB;        /* icon tiles, highlights */
   --field: #0F1C36;              /* navy sections, footer (teget) */
   --on-field: #F2EFE7;
@@ -16,13 +16,13 @@
   --on-field-2: #F2EFE7;
   --line-on-field: rgba(255, 255, 255, 0.10);
   --muted-on-field: #A3AEC2;     /* 7.6:1 on field */
-  --field-line: #8A93A6;         /* form field underline, ≥3:1 */
+  --field-line: #838C9F;         /* form field border/underline, ≥3:1 on ground and surface (was #8A93A6, 2.76 on ground) */
   --on-photo: #FFFFFF;
   --wash: #070E1C;
 
   --info: #2F5DA8;
   --success: #2B7A55;
-  --warning: #84631C;
+  --warning: #80601B;
   --danger: #A3352B;
 
   --font-display: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;

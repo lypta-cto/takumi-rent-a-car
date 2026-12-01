@@ -33,7 +33,7 @@ const openFaq = ref<number | null>(0)
         </p>
         <h1 class="hero-in mt-6 max-w-[16ch] text-step-5" style="--d: 160ms">{{ c.home.title }} <span class="text-accent">{{ c.home.titleAccent }}</span></h1>
         <p class="hero-in mt-6 max-w-[52ch] text-step-0 text-on-photo/85" style="--d: 260ms">{{ c.home.text }}</p>
-        <div class="hero-in mt-8 flex flex-wrap gap-3" style="--d: 340ms">
+        <div class="hero-in mt-8 flex flex-wrap gap-3 max-sm:[&>*]:w-full" style="--d: 340ms">
           <NuxtLink :to="lp('flota')" class="btn btn-accent group min-h-12 px-6 text-[1rem]">
             <Icon name="car" class="size-5" />{{ c.home.cta }}<Icon name="arrow-right" class="size-4 transition-transform duration-[var(--dur-base)] group-hover:translate-x-1" />
           </NuxtLink>
@@ -41,7 +41,7 @@ const openFaq = ref<number | null>(0)
             <Icon name="currency-eur" class="size-5 text-accent" />{{ c.pricing.title }}
           </a>
         </div>
-        <ul class="mt-12 grid gap-2 sm:grid-cols-3 lg:mx-auto lg:max-w-[880px]">
+        <ul id="hero-end" class="mt-12 grid gap-2 sm:grid-cols-3 lg:mx-auto lg:max-w-[880px]">
           <li v-for="(ch, i) in c.home.chips" :key="ch.title" class="hero-in flex items-center gap-3 rounded-[var(--radius-s)] bg-wash/45 p-3 ring-1 ring-on-photo/12 backdrop-blur-md" :style="{ '--d': `${480 + i * 90}ms` }">
             <span class="flex size-10 shrink-0 items-center justify-center rounded-[8px] bg-accent/20 text-accent"><Icon :name="ic(ch.icon)" class="size-5" /></span>
             <span class="leading-tight"><span class="block text-[0.9375rem] font-semibold">{{ ch.title }}</span><span class="text-[0.8125rem] text-on-photo/70">{{ ch.text }}</span></span>
@@ -154,7 +154,7 @@ const openFaq = ref<number | null>(0)
               :id="`faq-q-${i}`" type="button" class="flex min-h-16 w-full items-center gap-4 px-5 text-left text-step-0 font-semibold"
               :aria-expanded="openFaq === i" :aria-controls="`faq-a-${i}`" @click="openFaq = openFaq === i ? null : i"
             >
-              <span class="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-accent-soft text-accent-ink transition-transform duration-[var(--dur-base)]" :class="openFaq === i ? 'rotate-45' : ''"><Icon name="plus" class="size-4" /></span>
+              <span class="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-accent-soft text-accent-ink"><Icon name="plus" class="size-4 transition-transform duration-[var(--dur-base)]" :class="openFaq === i ? 'rotate-45' : ''" /></span>
               <span class="flex-1">{{ f.q }}</span>
               <Icon name="caret-down" class="size-5 text-ink-muted transition-transform duration-[var(--dur-base)]" :class="openFaq === i ? 'rotate-180' : ''" />
             </button>
@@ -165,7 +165,7 @@ const openFaq = ref<number | null>(0)
         </li>
       </ul>
       <p class="mt-8 text-center">
-        <span class="inline-flex flex-wrap items-center justify-center gap-x-2 rounded-full bg-accent-soft px-5 py-2.5 text-[0.9375rem]">{{ c.home.faqMore }} <a :href="waLink(c.search.hello)" class="font-semibold text-accent-ink underline underline-offset-4">{{ c.home.faqMoreLink }}</a></span>
+        <span class="inline-flex flex-wrap items-center justify-center gap-x-2 rounded-full bg-accent-soft px-5 py-2.5 text-[0.9375rem] max-sm:rounded-[var(--radius-m)]">{{ c.home.faqMore }} <a :href="waLink(c.search.hello)" class="relative font-semibold text-accent-ink underline underline-offset-4 after:absolute after:-inset-x-1 after:-inset-y-3 after:content-['']">{{ c.home.faqMoreLink }}</a></span>
       </p>
     </section>
 
@@ -178,7 +178,7 @@ const openFaq = ref<number | null>(0)
           <p v-reveal class="inline-flex items-center gap-2 rounded-full bg-on-photo/10 px-4 py-1.5 text-[0.8125rem] font-medium ring-1 ring-on-photo/15 backdrop-blur-md"><Icon name="clock" class="size-4 text-accent" />{{ c.home.ctaEyebrow }}</p>
           <h2 v-reveal="60" class="mx-auto mt-6 max-w-[16ch] text-step-4 ">{{ split(c.home.ctaTitle)[0] }}<span class="text-accent">{{ split(c.home.ctaTitle)[1] }}</span></h2>
           <p v-reveal="120" class="mx-auto mt-5 max-w-[52ch] text-on-photo/85">{{ c.home.ctaText }}</p>
-          <div v-reveal="180" class="mt-9 flex flex-wrap justify-center gap-3">
+          <div v-reveal="180" class="mt-9 flex flex-wrap justify-center gap-3 max-sm:[&>*]:w-full">
             <NuxtLink :to="lp('flota')" class="btn btn-accent group min-h-12 px-6 text-[1rem]"><Icon name="car" class="size-5" />{{ c.home.cta }}<Icon name="arrow-right" class="size-4 transition-transform duration-[var(--dur-base)] group-hover:translate-x-1" /></NuxtLink>
             <a :href="tel" class="btn min-h-12 bg-on-photo/10 px-6 text-[1rem] ring-1 ring-on-photo/25 backdrop-blur-md hover:bg-on-photo/20"><Icon name="phone" class="size-5 text-accent" />{{ c.home.call }}</a>
           </div>

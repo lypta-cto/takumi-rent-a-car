@@ -4,8 +4,8 @@ import { classes } from '~/data/fleet'
 const { c, lp, lang, contact, waLink } = useSite()
 const tel = computed(() => `tel:${contact.phone.replace(/\s/g, '')}`)
 const viber = computed(() => `viber://chat?number=%2B${contact.whatsapp}`)
-const link = 'inline-flex min-h-10 items-center gap-2 text-on-field/80 transition-colors duration-[var(--dur-fast)] hover:text-accent'
-const bullet = "inline-flex min-h-10 items-center gap-2.5 text-on-field/80 transition-colors duration-[var(--dur-fast)] hover:text-accent before:size-1.5 before:shrink-0 before:rounded-full before:bg-accent before:content-['']"
+const link = 'inline-flex min-h-11 items-center gap-2 text-on-field/80 transition-colors duration-[var(--dur-fast)] hover:text-accent'
+const bullet = "inline-flex min-h-11 items-center gap-2.5 text-on-field/80 transition-colors duration-[var(--dur-fast)] hover:text-accent before:size-1.5 before:shrink-0 before:rounded-full before:bg-accent before:content-['']"
 const head = 'mb-3 border-b border-line-on-field pb-3 font-[family-name:var(--font-display)] text-step-1 font-semibold text-on-field'
 </script>
 
@@ -50,11 +50,14 @@ const head = 'mb-3 border-b border-line-on-field pb-3 font-[family-name:var(--fo
         </div>
       </div>
     </div>
-    <div class="wrap relative flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-line-on-field py-4 text-[0.8125rem] text-muted-on-field">
-      <span>© {{ new Date().getFullYear() }} {{ c.footer.rights }}</span>
-      <div class="flex flex-wrap items-center gap-x-4">
-        <NuxtLink :to="lp('fotografije')" class="inline-flex min-h-11 items-center transition-colors duration-[var(--dur-fast)] hover:text-on-field">{{ c.footer.photos }}</NuxtLink>
-        <LangSwitch :label="c.nav.langFooter" class="-mx-2.5" />
+    <!-- hairline on the inner row, so it lines up with the cards instead of running into the gutter -->
+    <div class="wrap relative">
+      <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-line-on-field py-4 text-[0.8125rem] text-muted-on-field">
+        <span>© {{ new Date().getFullYear() }} {{ c.footer.rights }}</span>
+        <div class="flex flex-wrap items-center gap-x-4">
+          <NuxtLink :to="lp('fotografije')" class="inline-flex min-h-11 items-center transition-colors duration-[var(--dur-fast)] hover:text-on-field">{{ c.footer.photos }}</NuxtLink>
+          <LangSwitch :label="c.nav.langFooter" class="-mx-2.5" />
+        </div>
       </div>
     </div>
   </footer>

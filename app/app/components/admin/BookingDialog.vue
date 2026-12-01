@@ -14,9 +14,12 @@ const clash = ref<Booking[]>([])
 const error = ref('')
 const busy = ref(false)
 const priceTouched = ref(false)
+const clashEl = ref<HTMLElement>()
 
 function open(b: Partial<Booking> & { id?: number } = {}) {
-  Object.assign(form, { car_slug: adminCars[0]!.slug, date_from: todayIso(), date_to: addDays(todayIso(), 3), kind: 'booking', name: null, phone: null, note: null, price_total: null, inquiry_id: null }, b)
+  // Missing values (e.g. an enquiry without dates) keep the defaults instead of blanking the field.
+  const given = Object.fromEntries(Object.entries(b).filter(([, v]) => v !== undefined))
+  Object.assign(form, { car_slug: adminCars[0]!.slug, date_from: todayIso(), date_to: addDays(todayIso(), 3), kind: 'booking', name: null, phone: null, note: null, price_total: null, inquiry_id: null }, given)
   editing.value = b.id ?? null
   priceTouched.value = b.price_total != null
   clash.value = []
@@ -28,7 +31,8 @@ defineExpose({ open })
 watch(() => form.date_from, (v) => { if (v && form.date_to && form.date_to < v) form.date_to = v })
 
 // Price list suggestion (only for rentals of cars with a price list, until the owner types a price).
-const days = computed(() => (form.date_from && form.date_to ? Math.max(0, diffDays(form.date_from, form.date_to)) : 0))
+// Same rule as the site's calculator: a same-day return counts as one day.
+const days = computed(() => (form.date_from && form.date_to && form.date_to >= form.date_from ? Math.max(1, diffDays(form.date_from, form.date_to)) : 0))
 const suggested = computed(() => {
   const car = fleet.find(f => f.slug === form.car_slug)
   return form.kind === 'booking' && car?.rates && days.value > 0 ? car.rates[tierIndex(days.value)] * days.value : null
@@ -46,7 +50,12 @@ async function save(force = false) {
   }
   catch (e) {
     const err = e as { statusCode?: number, data?: { data?: { clash?: Booking[] } } }
-    if (err.statusCode === 409) clash.value = err.data?.data?.clash ?? []
+    if (err.statusCode === 409) {
+      clash.value = err.data?.data?.clash ?? []
+      // On a phone the warning lands below the fold of the dialog: bring it into view.
+      await nextTick()
+      clashEl.value?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    }
     else error.value = 'Čuvanje nije uspelo. Proverite podatke i pokušajte ponovo.'
   }
   finally { busy.value = false }
@@ -74,12 +83,12 @@ const label = 'mb-1 block text-[0.8125rem] font-medium text-ink-muted'
     <form class="grid gap-4 p-5 sm:p-6" @submit.prevent="save(false)">
       <div class="flex items-center justify-between gap-4">
         <h2 class="text-step-1 font-semibold">{{ editing ? 'Izmena termina' : 'Novi termin' }}</h2>
-        <button type="button" class="flex size-10 items-center justify-center rounded-full hover:bg-ground" aria-label="Zatvori" @click="dlg?.close()"><Icon name="x" class="size-5" /></button>
+        <button type="button" class="flex size-11 items-center justify-center rounded-full hover:bg-ground" aria-label="Zatvori" @click="dlg?.close()"><Icon name="x" class="size-5" /></button>
       </div>
 
-      <div class="grid grid-cols-3 gap-1 rounded-[var(--radius-s)] bg-ground p-1" role="radiogroup" aria-label="Vrsta">
+      <div class="grid grid-cols-3 gap-1 rounded-[var(--radius-s)] bg-ground p-1" role="group" aria-label="Vrsta">
         <button
-          v-for="[k, l] in kinds" :key="k" type="button" role="radio" :aria-checked="form.kind === k"
+          v-for="[k, l] in kinds" :key="k" type="button" :aria-pressed="form.kind === k"
           class="min-h-10 rounded-[7px] text-[0.875rem] font-semibold"
           :class="form.kind === k ? 'bg-ink text-ground' : 'text-ink-muted hover:text-ink'"
           @click="form.kind = k"
@@ -89,6 +98,7 @@ const label = 'mb-1 block text-[0.8125rem] font-medium text-ink-muted'
       <label>
         <span :class="label">Vozilo</span>
         <select v-model="form.car_slug" :class="field" required>
+          <option value="" disabled>Izaberite vozilo</option>
           <option v-for="car in adminCars" :key="car.slug" :value="car.slug">{{ car.name }} ({{ car.year }})</option>
         </select>
       </label>
@@ -113,12 +123,12 @@ const label = 'mb-1 block text-[0.8125rem] font-medium text-ink-muted'
         <textarea v-model="form.note" rows="2" :class="[field, 'h-auto py-2']" />
       </label>
 
-      <div v-if="clash.length" class="rounded-[var(--radius-s)] bg-accent-soft p-3 text-[0.875rem]" role="alert">
+      <div v-if="clash.length" ref="clashEl" class="rounded-[var(--radius-s)] bg-accent-soft p-3 text-[0.875rem]" role="alert">
         <p class="font-semibold">Vozilo je zauzeto u tom periodu:</p>
         <ul class="mt-1">
           <li v-for="c in clash" :key="c.id">{{ fmtShort(c.date_from) }} – {{ fmtShort(c.date_to) }} · {{ kindLabel[c.kind] }}{{ c.name ? ` · ${c.name}` : '' }}</li>
         </ul>
-        <button type="button" class="mt-2 font-semibold underline underline-offset-4" :disabled="busy" @click="save(true)">Sačuvaj ipak</button>
+        <button type="button" class="mt-1 min-h-11 font-semibold underline underline-offset-4" :disabled="busy" @click="save(true)">Sačuvaj ipak</button>
       </div>
       <p v-if="error" class="text-[0.875rem] text-danger" role="alert">{{ error }}</p>
 

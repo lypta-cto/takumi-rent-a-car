@@ -33,6 +33,17 @@ useSeoMeta({
   twitterCard: 'summary_large_image',
 })
 
+// Home hero is bottom-aligned (title, buttons, facts docked at the foot of a full-height photo). If the browser
+// paints while the HTML is still streaming, the part of the hero that has arrived is laid out first and jumps up
+// when the rest lands (CLS 0.37 in Lighthouse mobile). Hold the first paint until the hero has been parsed:
+// `rel=expect` + `blocking=render` (Chromium 124+; other browsers ignore it). #hero-end is the hero's facts list (its
+// last block); if it is missing, rendering simply waits for the end of the document.
+const route = useRoute()
+const baseName = useRouteBaseName()
+useHead(() => (baseName(route) === 'index'
+  ? { link: [{ key: 'expect-hero', rel: 'expect', href: '#hero-end', blocking: 'render' } as Record<string, string>] }
+  : {}))
+
 // Company + website structured data on every page
 useJsonLd('business', () => businessJsonLd(lang.value, c.value.meta.description))
 useJsonLd('website', () => websiteJsonLd(lang.value))
