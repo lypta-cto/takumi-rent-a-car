@@ -20,3 +20,14 @@ Kopira ga `/novi-sajt` u `<sajt>/app/`. Ne razvijati sajtove ovde.
 Emil Kowalski skilovi, pa se njihovi saveti (springovi, prekidive animacije, `whileInView`, layout
 animacije, reduced motion) prenose 1:1. Mali je, koristi hardverski ubrzan WAAPI gde može, deklarativan
 je u template-u. GSAP (ScrollTrigger) dodati samo ako pravac traži složene scroll timeline-ove.
+
+## Dashboard za upite i raspoloživost (`/admin`)
+
+- Forma za upit i dugme u kalkulatoru čuvaju upit u bazi (`POST /api/inquiries`), pa otvaraju WhatsApp kao i ranije.
+  Ako baza ne radi, WhatsApp se otvara svejedno.
+- Kalkulator pita `GET /api/availability` i piše „Slobodno" / „Zauzeto" za izabrane datume (samo slug vozila, bez ličnih podataka).
+- `/admin` (lozinka, noindex): **Upiti** (Novi → U kontaktu → Potvrđen / Odbijen, interna beleška, „Napravi rezervaciju")
+  i **Raspoloživost** (8 vozila × 4 nedelje, rezervacija / servis / blokirano, upozorenje na preklapanje, narednih 60 dana).
+- Env (Vercel → Settings → Environment Variables), vidi `.env.example`:
+  `DATABASE_URL` (Neon integracija ga postavlja sama), `NUXT_ADMIN_PASSWORD`, `NUXT_SESSION_PASSWORD` (≥ 32 znaka).
+- Lokalno bez `DATABASE_URL` radi ugrađeni PGlite u `.data/pglite` (gitignored). Tabele se prave same pri prvom upitu.

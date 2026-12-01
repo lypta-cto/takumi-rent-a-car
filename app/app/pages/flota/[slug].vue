@@ -183,7 +183,7 @@ onBeforeUnmount(() => {
             </div>
           </div>
           <div class="lg:col-span-7 lg:col-start-6">
-            <InquiryForm :car="name" :preset-class="car.class" />
+            <InquiryForm :car="name" :car-slug="car.slug" :preset-class="car.class" />
           </div>
         </div>
       </section>

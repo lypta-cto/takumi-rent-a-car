@@ -8,6 +8,7 @@ import d_gear_six from '@phosphor-icons/core/assets/duotone/gear-six-duotone.svg
 import d_users from '@phosphor-icons/core/assets/duotone/users-duotone.svg?raw'
 import d_suitcase_rolling from '@phosphor-icons/core/assets/duotone/suitcase-rolling-duotone.svg?raw'
 import d_calendar_check from '@phosphor-icons/core/assets/duotone/calendar-check-duotone.svg?raw'
+import d_calendar_x from '@phosphor-icons/core/assets/duotone/calendar-x-duotone.svg?raw'
 import d_map_pin from '@phosphor-icons/core/assets/duotone/map-pin-duotone.svg?raw'
 import d_phone from '@phosphor-icons/core/assets/duotone/phone-duotone.svg?raw'
 import d_whatsapp_logo from '@phosphor-icons/core/assets/duotone/whatsapp-logo-duotone.svg?raw'
@@ -28,6 +29,7 @@ import d_currency_eur from '@phosphor-icons/core/assets/duotone/currency-eur-duo
 import d_check_circle from '@phosphor-icons/core/assets/duotone/check-circle-duotone.svg?raw'
 import d_paint_bucket from '@phosphor-icons/core/assets/duotone/paint-bucket-duotone.svg?raw'
 import r_arrow_right from '@phosphor-icons/core/assets/regular/arrow-right.svg?raw'
+import r_arrow_left from '@phosphor-icons/core/assets/regular/arrow-left.svg?raw'
 import r_arrow_up_right from '@phosphor-icons/core/assets/regular/arrow-up-right.svg?raw'
 import r_caret_down from '@phosphor-icons/core/assets/regular/caret-down.svg?raw'
 import r_plus from '@phosphor-icons/core/assets/regular/plus.svg?raw'
@@ -45,6 +47,7 @@ export const icons = {
   'users': d_users,
   'suitcase-rolling': d_suitcase_rolling,
   'calendar-check': d_calendar_check,
+  'calendar-x': d_calendar_x,
   'map-pin': d_map_pin,
   'phone': d_phone,
   'whatsapp-logo': d_whatsapp_logo,
@@ -65,6 +68,7 @@ export const icons = {
   'check-circle': d_check_circle,
   'paint-bucket': d_paint_bucket,
   'arrow-right': r_arrow_right,
+  'arrow-left': r_arrow_left,
   'arrow-up-right': r_arrow_up_right,
   'caret-down': r_caret_down,
   'plus': r_plus,

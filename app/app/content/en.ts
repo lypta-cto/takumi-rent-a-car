@@ -47,6 +47,7 @@ export default {
     length: 'Length',
     days: (n: number) => `${n} ${n === 1 ? 'day' : 'days'}`,
     name: 'Name',
+    phone: 'Phone (WhatsApp / Viber)',
     note: 'Note (flight number, child seat…)',
   },
   picks: {
@@ -271,6 +272,9 @@ export default {
     invalid: 'The return date must be after the pickup date.',
     onRequest: 'We send the price for this car on request.',
     onRequestShort: 'On request',
+    free: 'Available for these dates',
+    busy: 'Booked for these dates — message us for other dates or a similar car.',
+    busyShort: 'booked',
     cta: 'Book on WhatsApp',
     ctaAsk: 'Ask for the price on WhatsApp',
     table: 'Price list, per day',

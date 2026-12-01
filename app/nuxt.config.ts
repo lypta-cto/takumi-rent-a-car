@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import site from './site.config'
 import { carImage, fleet } from './app/data/fleet'
@@ -59,7 +60,15 @@ export default defineNuxtConfig({
     },
   },
 
+  // Owner dashboard (/admin) — server secrets from env: NUXT_ADMIN_PASSWORD, NUXT_SESSION_PASSWORD (≥ 32 chars),
+  // DATABASE_URL (Neon / any Postgres) or NUXT_DATABASE_URL. Without a database URL, local dev uses PGlite in .data/.
+  runtimeConfig: { adminPassword: '', sessionPassword: '', databaseUrl: '', pgliteDir: process.env.NODE_ENV === 'production' ? '' : fileURLToPath(new URL('./.data/pglite', import.meta.url)) },
+
   routeRules: {
+    // Dashboard: client-rendered, never indexed or cached.
+    '/admin': { ssr: false, robots: 'noindex, nofollow', headers: { 'Cache-Control': 'no-store' } },
+    '/admin/**': { ssr: false, robots: 'noindex, nofollow', headers: { 'Cache-Control': 'no-store' } },
+    '/api/**': { headers: { 'Cache-Control': 'no-store' } },
     // Photo credits: not a landing page — noindex (follow) and out of the sitemap, in both locales.
     '/fotografije': { robots: 'noindex, follow' },
     '/en/photos': { robots: 'noindex, follow' },
@@ -75,7 +84,7 @@ export default defineNuxtConfig({
   sitemap: {
     // every URL is known at build time: prerender the XML instead of shipping a runtime generator
     zeroRuntime: true,
-    exclude: ['/fotografije', '/en/photos', '/v2', '/en/v2'],
+    exclude: ['/fotografije', '/en/photos', '/v2', '/en/v2', '/admin', '/admin/**', '/en/admin', '/en/admin/**'],
     urls: fleet.flatMap((car) => {
       const sr = `/flota/${car.slug}`
       const en = `/en/fleet/${car.slug}`

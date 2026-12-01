@@ -36,6 +36,31 @@ const wa = computed(() => {
   if (!car.value.rates || !q.value) return waLink(c.value.car.message(name.value))
   return waLink(c.value.pricing.message(name.value, fmtDate(from.value), fmtDate(to.value), c.value.search.days(days.value), money(q.value.perDay), money(q.value.total)))
 })
+// Availability from the owner's dashboard: which cars are taken in the picked range. Fails quietly (no line shown).
+const busy = ref<string[] | null>(null)
+let availTimer: ReturnType<typeof setTimeout> | undefined
+watch([from, to], ([f, t]) => {
+  clearTimeout(availTimer)
+  busy.value = null
+  if (!f || !t || t < f) return
+  availTimer = setTimeout(async () => {
+    try { busy.value = (await $fetch<{ busy: string[] }>('/api/availability', { query: { from: f, to: t } })).busy }
+    catch { busy.value = null }
+  }, 250)
+})
+const taken = computed(() => busy.value?.includes(slug.value) ?? false)
+
+// Clicking "book on WhatsApp" also logs the enquiry for the dashboard (fire-and-forget).
+function logEnquiry() {
+  if (!from.value || !to.value || invalid.value) return
+  const body = JSON.stringify({ source: 'calculator', car: slug.value, from: from.value, to: to.value, lang: lang.value })
+  try {
+    if (!navigator.sendBeacon?.('/api/inquiries', new Blob([body], { type: 'application/json' })))
+      fetch('/api/inquiries', { method: 'POST', body, headers: { 'Content-Type': 'application/json' }, keepalive: true }).catch(() => {})
+  }
+  catch { /* never block WhatsApp */ }
+}
+
 const rateNote = computed(() => c.value.pricing.rateNote(
   new Intl.NumberFormat(lang.value === 'en' ? 'en-GB' : 'sr-Latn-RS').format(rates.RSD.rate),
   new Intl.NumberFormat(lang.value === 'en' ? 'en-GB' : 'sr-Latn-RS').format(rates.USD.rate),
@@ -57,7 +82,7 @@ const label = 'mb-1.5 block text-[0.8125rem] font-medium text-ink-muted'
         <span :class="label">{{ c.pricing.car }}</span>
         <span class="relative block">
           <select v-model="slug" :class="[field, 'pr-10 font-medium']">
-            <option v-for="f in fleet" :key="f.slug" :value="f.slug">{{ f.brand }} {{ f.model }}{{ f.rates ? '' : ` — ${c.pricing.onRequestShort}` }}</option>
+            <option v-for="f in fleet" :key="f.slug" :value="f.slug">{{ f.brand }} {{ f.model }}{{ busy?.includes(f.slug) ? ` — ${c.pricing.busyShort}` : (f.rates ? '' : ` — ${c.pricing.onRequestShort}`) }}</option>
           </select>
           <Icon name="caret-down" class="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-muted" />
         </span>
@@ -72,6 +97,9 @@ const label = 'mb-1.5 block text-[0.8125rem] font-medium text-ink-muted'
           <input v-model="to" type="date" :min="from || today || undefined" :class="[field, 'date']" @click="openPicker">
         </label>
       </div>
+      <p v-if="busy" class="flex items-start gap-2 text-[0.875rem]" :class="[compact ? '' : 'md:col-span-3', taken ? 'text-danger' : 'text-success']" role="status">
+        <Icon :name="taken ? 'calendar-x' : 'check-circle'" class="mt-0.5 size-4 shrink-0" />{{ taken ? c.pricing.busy : c.pricing.free }}
+      </p>
     </div>
 
     <div :class="compact ? '' : 'grid md:grid-cols-2'">
@@ -118,7 +146,7 @@ const label = 'mb-1.5 block text-[0.8125rem] font-medium text-ink-muted'
         </p>
 
         <div :class="compact ? 'mt-5' : 'mt-6 md:mt-auto md:pt-6'">
-          <a :href="wa" class="btn btn-accent min-h-12 w-full px-4 text-[0.9375rem] min-[400px]:text-[1rem]">
+          <a :href="wa" @click="logEnquiry" class="btn btn-accent min-h-12 w-full px-4 text-[0.9375rem] min-[400px]:text-[1rem]">
             <Icon name="whatsapp-logo" class="size-5" />{{ car.rates ? c.pricing.cta : c.pricing.ctaAsk }}
           </a>
           <p class="mt-3 text-[0.75rem] leading-snug text-ink-muted">{{ rateNote }}</p>

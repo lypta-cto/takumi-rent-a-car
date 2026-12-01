@@ -45,6 +45,7 @@ export default {
     length: 'Trajanje',
     days: (n: number) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'dan' : 'dana'}`,
     name: 'Ime',
+    phone: 'Telefon (WhatsApp / Viber)',
     note: 'Napomena (broj leta, dečije sedište…)',
   },
   picks: {
@@ -269,6 +270,9 @@ export default {
     invalid: 'Datum vraćanja mora biti posle datuma preuzimanja.',
     onRequest: 'Cenu za ovo vozilo šaljemo na upit.',
     onRequestShort: 'Na upit',
+    free: 'Slobodno za izabrane datume',
+    busy: 'Zauzeto za izabrane datume — pišite nam za drugi termin ili slično vozilo.',
+    busyShort: 'zauzeto',
     cta: 'Rezerviši preko WhatsApp-a',
     ctaAsk: 'Pitaj za cenu na WhatsApp-u',
     table: 'Cenovnik, po danu',
