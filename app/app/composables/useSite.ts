@@ -1,6 +1,7 @@
 import sr from '~/content/sr'
 import en from '~/content/en'
 import { classes, contact } from '~/data/fleet'
+import { formatMoney } from '~/data/currency'
 
 const content = { sr, en }
 
@@ -26,8 +27,9 @@ export function useSite() {
     ? new Intl.DateTimeFormat(lang.value === 'en' ? 'en-GB' : 'sr-Latn-RS', { weekday: 'short', day: 'numeric', month: lang.value === 'en' ? 'long' : 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso))
     : '—'
 
-  /** Euro amount in the locale's convention: sr "52 €", en "€52". */
-  const eur = (n: number | string) => (lang.value === 'en' ? `€${n}` : `${n} €`)
+  /** € amount in the visitor's chosen currency (EUR / RSD / USD) and the locale's convention. */
+  const currency = useCurrency()
+  const eur = (n: number | string) => formatMoney(Number(n), currency.value, lang.value)
 
   return { c, lang, lp, rich, className, waLink, fmtDate, eur, contact }
 }

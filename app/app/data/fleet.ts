@@ -1,20 +1,33 @@
-// Primer flote — tačni modeli, godišta i cene [[potvrditi sa klijentom]].
-export type CarClass = 'kompakt' | 'limuzina' | 'suv' | 'premium'
-export type Shape = 'hatch' | 'sedan' | 'suv'
+// Flota iz ponude klijenta (decembar 2026): modeli, godišta, menjači, sedišta i boje su od klijenta.
+// Cenovnik (1–5 / 6–15 / 16–30 / 31+ dana) i depozit od klijenta, 1.12.2026 — za Passat, Prius, Rio i Aygo X.
+// Ostala vozila: cena na upit dok klijent ne pošalje. Pogon (gorivo) osim Priusa je [[potvrditi]].
+export type CarClass = 'ekonomicna' | 'srednja' | 'krosover' | 'karavan'
+export type Shape = 'hatch' | 'sedan' | 'suv' | 'wagon'
 
 export interface Car {
   slug: string
-  brand: 'Toyota' | 'Mazda' | 'Honda' | 'Lexus'
+  brand: string
   model: string
   class: CarClass
   shape: Shape
   year: number
   transmission: { sr: string, en: string }
   fuel: { sr: string, en: string }
+  color: { sr: string, en: string }
   seats: number
   bags: number
-  priceFrom?: number // € / dan, 8+ dana — [[potvrditi]]
+  rates?: Rates // € / dan po trajanju (tiers)
+  priceFrom?: number // najniža dnevna cena (31+ dana) — izvedeno iz rates
 }
+
+export type Rates = [number, number, number, number]
+/** Rental-length tiers, inclusive day ranges. */
+export const tiers: { min: number, max: number }[] = [
+  { min: 1, max: 5 }, { min: 6, max: 15 }, { min: 16, max: 30 }, { min: 31, max: Infinity },
+]
+export const tierIndex = (days: number) => Math.max(0, tiers.findIndex(t => days >= t.min && days <= t.max))
+/** Deposit in € (client: "200€ +" — from 200 €, can be higher depending on the car). */
+export const deposit = 200
 
 export const carImage = (slug: string) => `/images/cars/${slug}.webp`
 
@@ -22,28 +35,29 @@ const auto = { sr: 'automatski', en: 'automatic' }
 const manual = { sr: 'manuelni', en: 'manual' }
 const hybrid = { sr: 'hibrid', en: 'hybrid' }
 const petrol = { sr: 'benzin', en: 'petrol' }
-const plugin = { sr: 'plug-in hibrid', en: 'plug-in hybrid' }
+const diesel = { sr: 'dizel', en: 'diesel' }
+const white = { sr: 'bela', en: 'white' }
+const red = { sr: 'crvena', en: 'red' }
+const grey = { sr: 'siva', en: 'grey' }
 
-export const classes: { id: CarClass, sr: string, en: string, prices: [number, number, number], cover: string }[] = [
-  { id: 'kompakt', sr: 'Kompakt', en: 'Compact', prices: [38, 34, 30], cover: 'toyota-yaris-hybrid' },
-  { id: 'limuzina', sr: 'Limuzina', en: 'Sedan', prices: [48, 44, 40], cover: 'toyota-corolla-sedan' },
-  { id: 'suv', sr: 'SUV', en: 'SUV', prices: [62, 56, 52], cover: 'toyota-rav4' },
-  { id: 'premium', sr: 'Premium · Lexus', en: 'Premium · Lexus', prices: [95, 88, 80], cover: 'lexus-nx-350h' },
+export const classes: { id: CarClass, sr: string, en: string, cover: string }[] = [
+  { id: 'ekonomicna', sr: 'Ekonomična', en: 'Economy', cover: 'kia-rio' },
+  { id: 'srednja', sr: 'Srednja klasa', en: 'Mid-size', cover: 'toyota-corolla' },
+  { id: 'krosover', sr: 'Krosover', en: 'Crossover', cover: 'citroen-c3-aircross' },
+  { id: 'karavan', sr: 'Karavan', en: 'Estate', cover: 'vw-passat-variant' },
 ]
 
-export const fleet: Car[] = [
-  { slug: 'toyota-yaris-hybrid', brand: 'Toyota', model: 'Yaris Hybrid', class: 'kompakt', shape: 'hatch', year: 2024, transmission: auto, fuel: hybrid, seats: 5, bags: 2, priceFrom: 30 },
-  { slug: 'mazda-2', brand: 'Mazda', model: '2', class: 'kompakt', shape: 'hatch', year: 2024, transmission: manual, fuel: petrol, seats: 5, bags: 2, priceFrom: 30 },
-  { slug: 'toyota-corolla-sedan', brand: 'Toyota', model: 'Corolla Sedan Hybrid', class: 'limuzina', shape: 'sedan', year: 2024, transmission: auto, fuel: hybrid, seats: 5, bags: 3, priceFrom: 40 },
-  { slug: 'mazda-3-sedan', brand: 'Mazda', model: '3 Sedan', class: 'limuzina', shape: 'sedan', year: 2023, transmission: auto, fuel: petrol, seats: 5, bags: 3, priceFrom: 40 },
-  { slug: 'honda-civic', brand: 'Honda', model: 'Civic e:HEV', class: 'limuzina', shape: 'hatch', year: 2024, transmission: auto, fuel: hybrid, seats: 5, bags: 3, priceFrom: 42 },
-  { slug: 'toyota-rav4', brand: 'Toyota', model: 'RAV4 Hybrid', class: 'suv', shape: 'suv', year: 2024, transmission: auto, fuel: hybrid, seats: 5, bags: 4, priceFrom: 52 },
-  { slug: 'mazda-cx-5', brand: 'Mazda', model: 'CX-5', class: 'suv', shape: 'suv', year: 2023, transmission: auto, fuel: petrol, seats: 5, bags: 4, priceFrom: 52 },
-  { slug: 'honda-cr-v', brand: 'Honda', model: 'CR-V e:HEV', class: 'suv', shape: 'suv', year: 2024, transmission: auto, fuel: hybrid, seats: 5, bags: 4, priceFrom: 55 },
-  { slug: 'lexus-es-300h', brand: 'Lexus', model: 'ES 300h', class: 'premium', shape: 'sedan', year: 2024, transmission: auto, fuel: hybrid, seats: 5, bags: 3, priceFrom: 80 },
-  { slug: 'lexus-nx-350h', brand: 'Lexus', model: 'NX 350h', class: 'premium', shape: 'suv', year: 2024, transmission: auto, fuel: hybrid, seats: 5, bags: 4, priceFrom: 85 },
-  { slug: 'lexus-rx-450h', brand: 'Lexus', model: 'RX 450h+', class: 'premium', shape: 'suv', year: 2025, transmission: auto, fuel: plugin, seats: 5, bags: 4, priceFrom: 95 },
+const rows: Car[] = [
+  { slug: 'toyota-aygo-x', brand: 'Toyota', model: 'Aygo X', class: 'ekonomicna', shape: 'hatch', year: 2022, transmission: manual, fuel: petrol, color: white, seats: 4, bags: 1, rates: [35, 30, 25, 20] },
+  { slug: 'kia-rio', brand: 'Kia', model: 'Rio', class: 'ekonomicna', shape: 'hatch', year: 2022, transmission: manual, fuel: petrol, color: red, seats: 5, bags: 2, rates: [40, 35, 30, 27] },
+  { slug: 'peugeot-207', brand: 'Peugeot', model: '207', class: 'ekonomicna', shape: 'hatch', year: 2009, transmission: manual, fuel: petrol, color: grey, seats: 5, bags: 2 },
+  { slug: 'toyota-corolla', brand: 'Toyota', model: 'Corolla', class: 'srednja', shape: 'sedan', year: 2025, transmission: manual, fuel: petrol, color: white, seats: 5, bags: 3 },
+  { slug: 'toyota-prius', brand: 'Toyota', model: 'Prius', class: 'srednja', shape: 'hatch', year: 2021, transmission: auto, fuel: hybrid, color: white, seats: 5, bags: 3, rates: [55, 45, 38, 30] },
+  { slug: 'citroen-c3-aircross', brand: 'Citroën', model: 'C3 Aircross', class: 'krosover', shape: 'suv', year: 2025, transmission: auto, fuel: petrol, color: white, seats: 5, bags: 3 },
+  { slug: 'vw-passat-variant', brand: 'Volkswagen', model: 'Passat Variant', class: 'karavan', shape: 'wagon', year: 2019, transmission: auto, fuel: diesel, color: white, seats: 5, bags: 5, rates: [60, 48, 40, 33] },
+  { slug: 'bmw-3-touring', brand: 'BMW', model: 'Serija 3 Touring', class: 'karavan', shape: 'wagon', year: 2014, transmission: auto, fuel: diesel, color: white, seats: 5, bags: 4 },
 ]
+export const fleet: Car[] = rows.map(r => ({ ...r, priceFrom: r.rates ? Math.min(...r.rates) : undefined }))
 
 export const checklist: { group: { sr: string, en: string }, items: { sr: string, en: string }[] }[] = [
   { group: { sr: 'Spolja', en: 'Exterior' }, items: [
@@ -105,28 +119,22 @@ export const contact = {
   mapUrl: 'https://maps.google.com/?q=Novi+Beograd', // [[potvrditi]]
 }
 
-// Per-car equipment highlights for the detail page — model-level, trim depends on the car [[potvrditi]].
+// Per-car highlights for the detail page — model-level figures, trim depends on the car [[potvrditi]].
 type T = { sr: string, en: string }
 const carplay: T = { sr: 'Apple CarPlay / Android Auto', en: 'Apple CarPlay / Android Auto' }
-const acc: T = { sr: 'Adaptivni tempomat', en: 'Adaptive cruise control' }
-const cam: T = { sr: 'Kamera za vožnju unazad', en: 'Reversing camera' }
-const awd: T = { sr: 'Pogon na sva četiri točka', en: 'All-wheel drive' }
-const leather: T = { sr: 'Kožna sedišta', en: 'Leather seats' }
-const hud: T = { sr: 'Head-up displej', en: 'Head-up display' }
+const ac: T = { sr: 'Klima uređaj', en: 'Air conditioning' }
 const city: T = { sr: 'Lak za parkiranje u centru', en: 'Easy to park in the centre' }
+const cam: T = { sr: 'Kamera za vožnju unazad', en: 'Reversing camera' }
 const boot = (l: number): T => ({ sr: `Prtljažnik oko ${l} l`, en: `Boot around ${l} l` })
 const use = (l: string): T => ({ sr: `Potrošnja oko ${l} l/100 km`, en: `Around ${l.replace(',', '.')} l/100 km` })
 
 export const highlights: Record<string, T[]> = {
-  'toyota-yaris-hybrid': [use('4'), city, carplay],
-  'mazda-2': [{ sr: 'Manuelni menjač, 6 brzina', en: 'Six-speed manual' }, city, carplay],
-  'toyota-corolla-sedan': [boot(470), use('4,5'), acc],
-  'mazda-3-sedan': [boot(450), hud, acc],
-  'honda-civic': [use('5'), acc, carplay],
-  'toyota-rav4': [awd, boot(580), cam],
-  'mazda-cx-5': [boot(520), hud, cam],
-  'honda-cr-v': [boot(590), acc, cam],
-  'lexus-es-300h': [leather, acc, boot(450)],
-  'lexus-nx-350h': [awd, leather, cam],
-  'lexus-rx-450h': [{ sr: 'Oko 65 km samo na struju', en: 'Around 65 km on electric power alone' }, awd, leather],
+  'toyota-aygo-x': [city, boot(230), ac],
+  'kia-rio': [city, boot(325), ac],
+  'peugeot-207': [city, boot(310), ac],
+  'toyota-corolla': [boot(470), carplay, cam],
+  'toyota-prius': [use('4,5'), boot(500), carplay],
+  'citroen-c3-aircross': [boot(460), carplay, cam],
+  'vw-passat-variant': [boot(650), carplay, cam],
+  'bmw-3-touring': [boot(495), ac, { sr: 'Zadnji pogon, 8 brzina', en: 'Rear-wheel drive, 8-speed' }],
 }

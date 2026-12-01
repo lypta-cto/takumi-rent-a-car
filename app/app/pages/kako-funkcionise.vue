@@ -1,34 +1,26 @@
 <script setup lang="ts">
+import type { IconName } from '~/utils/icons'
+
 definePageMeta({ i18n: { paths: { en: '/how-it-works' } } })
-const { c, lp, waLink } = useSite()
+const { c, waLink } = useSite()
 usePageSeo({ title: c.value.how.title, description: c.value.how.text })
+const returnIcons: IconName[] = ['map-pin', 'clock', 'clipboard-text', 'gas-pump']
 </script>
 
 <template>
-  <div>
-    <section class="pt-2">
-      <div class="frame on-photo relative flex min-h-[clamp(420px,62vh,600px)] items-end text-on-photo">
-        <Scene name="airport" alt="" eager position="50% 60%" />
-        <!-- Local scrim under the text block only -->
-        <div class="absolute inset-x-0 bottom-0 h-3/4 bg-[linear-gradient(0deg,rgb(0_0_0/.6),rgb(0_0_0/0))]" aria-hidden="true" />
-        <div class="relative grid w-full gap-8 p-[clamp(20px,5vw,64px)] lg:grid-cols-12 lg:items-end">
-          <div class="lg:col-span-7">
-            <h1 class="text-step-5">{{ c.how.title }}</h1>
-            <p class="mt-4 max-w-[46ch] text-step-0 text-on-photo/90">{{ c.how.text }}</p>
-          </div>
-          <dl class="grid grid-cols-3 gap-4 border-t border-on-photo/25 pt-5 lg:col-span-4 lg:col-start-9">
-            <div v-for="f in c.how.facts" :key="f.l" class="flex flex-col">
-              <dt class="order-last mt-1 text-[0.8125rem] leading-snug text-on-photo/80">{{ f.l }}</dt>
-              <dd class="text-step-3 leading-none wide tnum">{{ f.v }}</dd>
-            </div>
-          </dl>
+  <div class="pb-[clamp(64px,8vw,112px)]">
+    <PageHero scene="airport" position="50% 60%" :eyebrow="c.how.eyebrow" :title="c.how.title" :text="c.how.text" :crumb="c.nav.how">
+      <dl class="mt-10 grid max-w-[640px] grid-cols-3 gap-2">
+        <div v-for="f in c.how.facts" :key="f.l" class="flex flex-col rounded-[var(--radius-s)] bg-wash/45 p-3 ring-1 ring-on-photo/12 backdrop-blur-md sm:p-4">
+          <dt class="order-last mt-1.5 text-[0.8125rem] leading-snug text-on-photo/75">{{ f.l }}</dt>
+          <dd class="tnum font-[family-name:var(--font-display)] text-step-3 font-bold leading-none text-accent">{{ f.v }}</dd>
         </div>
-      </div>
-    </section>
+      </dl>
+    </PageHero>
 
     <section class="wrap pt-[var(--section)]">
-      <SectionHead :title="c.steps.title" :text="c.steps.text">
-        <a :href="waLink(c.search.hello)" class="btn btn-light">{{ c.faq.cta }} →</a>
+      <SectionHead :eyebrow="c.how.eyebrows.steps" :title="c.steps.title" :text="c.steps.text">
+        <a :href="waLink(c.search.hello)" class="btn btn-light"><Icon name="whatsapp-logo" class="size-5 text-success" />{{ c.faq.cta }}</a>
       </SectionHead>
       <Steps class="mt-10" />
     </section>
@@ -37,21 +29,24 @@ usePageSeo({ title: c.value.how.title, description: c.value.how.text })
       <CheckHotspots />
     </section>
 
-    <section class="wrap pt-[var(--section)]">
-      <SectionHead :title="c.how.checklistTitle" :text="c.how.checklistText" />
+    <section id="checklista" class="wrap scroll-mt-[96px] pt-[var(--section)]">
+      <SectionHead :eyebrow="c.how.eyebrows.checklist" :title="c.how.checklistTitle" :text="c.how.checklistText" />
       <ChecklistGroups class="mt-10" />
 
       <!-- What you take with you: the signed report (sample) -->
-      <div class="mt-12 grid gap-8 rounded-[var(--radius-l)] bg-surface p-[clamp(20px,3.5vw,40px)] md:grid-cols-12 md:items-end">
-        <div class="md:col-span-4">
-          <p class="label-caps">{{ c.how.sheet.sample }}</p>
-          <p class="mt-2 text-step-2 leading-tight">{{ c.how.sheet.title }}</p>
-          <p class="mt-1 text-[0.875rem] text-ink-muted">{{ c.how.sheet.car }}</p>
+      <div class="mt-4 grid gap-8 rounded-[var(--radius-l)] bg-surface p-[clamp(20px,3.5vw,40px)] shadow-[var(--shadow-1)] ring-1 ring-line/70 md:grid-cols-12 md:items-end">
+        <div class="flex items-start gap-4 md:col-span-4">
+          <span class="flex size-12 shrink-0 items-center justify-center rounded-[12px] bg-accent-soft text-accent-ink"><Icon name="clipboard-text" class="size-6" /></span>
+          <div>
+            <p class="label-caps">{{ c.how.sheet.sample }}</p>
+            <p class="mt-1 text-step-2 font-semibold leading-tight">{{ c.how.sheet.title }}</p>
+            <p class="mt-1 text-[0.875rem] text-ink-muted">{{ c.how.sheet.car }}</p>
+          </div>
         </div>
         <div class="md:col-span-4">
-          <p class="flex items-baseline gap-2 tnum"><span class="text-step-3 leading-none wide">40/40</span> <span class="text-[0.875rem] text-ink-muted">{{ c.how.sheet.ok }}</span></p>
+          <p class="flex items-baseline gap-2 tnum"><span class="font-[family-name:var(--font-display)] text-step-3 font-bold leading-none text-accent-ink">40/40</span> <span class="text-[0.875rem] text-ink-muted">{{ c.how.sheet.ok }}</span></p>
           <div class="mt-3 flex gap-[3px]" aria-hidden="true">
-            <span v-for="n in 40" :key="n" class="h-2.5 flex-1 rounded-full bg-success" :class="n % 10 === 0 ? 'mr-1.5 last:mr-0' : ''" />
+            <span v-for="n in 40" :key="n" class="h-2.5 flex-1 rounded-[2px] bg-accent" :class="n % 10 === 0 ? 'mr-1.5 last:mr-0' : ''" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-6 md:col-span-4">
@@ -76,34 +71,28 @@ usePageSeo({ title: c.value.how.title, description: c.value.how.text })
       <Rich as="p" :text="c.how.checklistNote" class="mt-5 text-[0.8125rem] text-ink-muted" />
     </section>
 
-    <section class="wrap pt-[var(--section)]">
-      <div class="grid gap-10 lg:grid-cols-12">
+    <!-- Return: graphite section with field-2 cards -->
+    <section class="on-field relative mt-[var(--section)] overflow-hidden bg-field py-[var(--section)] text-on-field">
+      <div class="pointer-events-none absolute -left-32 top-1/4 size-[480px] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--accent)_12%,transparent),transparent_65%)]" aria-hidden="true" />
+      <div class="wrap relative grid gap-10 lg:grid-cols-12 lg:items-start">
         <div class="lg:col-span-5">
-          <h2 class="text-step-3">{{ c.how.returnTitle }}</h2>
-          <p class="mt-3 max-w-[44ch] text-ink-muted">{{ c.how.returnText }}</p>
+          <p v-reveal class="eyebrow">{{ c.how.eyebrows.return }}</p>
+          <h2 v-reveal class="mt-3 text-step-3 uppercase">{{ c.how.returnTitle }}</h2>
+          <p v-reveal class="mt-3 max-w-[44ch] text-muted-on-field">{{ c.how.returnText }}</p>
         </div>
-        <dl class="border-t border-line lg:col-span-6 lg:col-start-7">
-          <div v-for="r in c.how.returnItems" :key="r.k" class="grid gap-1 border-b border-line py-4 sm:grid-cols-[8rem_1fr] sm:gap-6">
-            <dt class="font-medium">{{ r.k }}</dt>
-            <Rich as="dd" :text="r.v" class="text-[0.9375rem] text-ink-muted" />
+        <dl class="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+          <div v-for="(r, i) in c.how.returnItems" :key="r.k" v-reveal="(i % 2) * 70" class="rounded-[var(--radius-m)] bg-field-2 p-5 ring-1 ring-line-on-field">
+            <dt class="text-step-1 font-semibold">
+              <span class="mb-4 flex size-11 items-center justify-center rounded-[10px] bg-accent/15 text-accent"><Icon :name="returnIcons[i] ?? 'check-circle'" class="size-6" /></span>{{ r.k }}
+            </dt>
+            <Rich as="dd" :text="r.v" class="mt-1.5 text-[0.9375rem] leading-relaxed text-muted-on-field" />
           </div>
         </dl>
       </div>
     </section>
 
-    <!-- Next step -->
     <section class="wrap pt-[var(--section)]">
-      <div class="relative grid overflow-hidden rounded-[var(--radius-l)] bg-surface md:grid-cols-12 md:items-center">
-        <div class="relative p-[clamp(24px,4.5vw,56px)] md:col-span-7">
-          <h2 class="text-step-3 max-w-[18ch]">{{ c.next.title }}</h2>
-          <p class="mt-3 max-w-[44ch] text-ink-muted">{{ c.next.text }}</p>
-          <div class="mt-8 flex flex-wrap gap-2">
-            <NuxtLink :to="`${lp('kontakt')}#upit`" class="btn btn-dark">{{ c.next.cta }}</NuxtLink>
-            <NuxtLink :to="lp('flota')" class="btn btn-light">{{ c.next.alt }}</NuxtLink>
-          </div>
-        </div>
-        <CarImage slug="lexus-nx-350h" alt="" sizes="(min-width: 768px) 40vw, 90vw" class="-mt-4 mb-4 px-[10%] md:col-span-5 md:my-6 md:-mr-[4%] md:px-0" />
-      </div>
+      <NextStep slug="vw-passat-variant" />
     </section>
   </div>
 </template>

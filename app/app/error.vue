@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { NuxtError } from '#app'
+import type { IconName } from '~/utils/icons'
 
 // 404 and other errors inside the normal layout (header + footer), in the visitor's language.
 const props = defineProps<{ error: NuxtError }>()
@@ -16,39 +17,46 @@ useHead({
   meta: [{ name: 'robots', content: 'noindex, follow' }],
 })
 
-const links = computed(() => [
-  { to: lp('flota'), label: c.value.nav.fleet, sub: c.value.error.fleet },
-  { to: lp('kako-funkcionise'), label: c.value.nav.how, sub: c.value.error.how },
-  { to: lp('uslovi-i-cene'), label: c.value.nav.terms, sub: c.value.error.terms },
-  { to: lp('kontakt'), label: c.value.nav.contact, sub: c.value.error.contact },
+const links = computed<{ to: string, label: string, sub: string, icon: IconName }[]>(() => [
+  { to: lp('flota'), label: c.value.nav.fleet, sub: c.value.error.fleet, icon: 'car' },
+  { to: lp('kako-funkcionise'), label: c.value.nav.how, sub: c.value.error.how, icon: 'clipboard-text' },
+  { to: lp('uslovi-i-cene'), label: c.value.nav.terms, sub: c.value.error.terms, icon: 'currency-eur' },
+  { to: lp('kontakt'), label: c.value.nav.contact, sub: c.value.error.contact, icon: 'chat-circle-dots' },
 ])
 const home = () => clearError({ redirect: lp('index') })
 </script>
 
 <template>
   <NuxtLayout>
-    <div class="wrap pt-[clamp(16px,3vw,32px)]">
-      <section class="grid overflow-hidden rounded-[var(--radius-l)] bg-surface md:grid-cols-12 md:items-center">
-        <div class="p-[clamp(24px,4.5vw,56px)] md:col-span-7">
-          <p class="label-caps tnum">{{ c.error.code }} {{ props.error.statusCode }}</p>
-          <h1 class="mt-3 max-w-[16ch] text-step-4">{{ copy.title }}</h1>
-          <p class="mt-4 max-w-[44ch] text-ink-muted">{{ copy.text }}</p>
-          <button type="button" class="btn btn-dark mt-8" @click="home">{{ c.error.home }} →</button>
+    <section class="on-field relative isolate overflow-hidden bg-field text-on-field">
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-px bg-line-on-field" aria-hidden="true" />
+      <div class="wrap grid items-center gap-8 py-[clamp(40px,6vw,88px)] md:grid-cols-12">
+        <div class="md:col-span-6">
+          <p class="eyebrow tnum">{{ c.error.code }} {{ props.error.statusCode }}</p>
+          <h1 class="mt-3 max-w-[16ch] text-step-4 uppercase leading-[0.98]">{{ copy.title }}</h1>
+          <p class="mt-4 max-w-[44ch] text-muted-on-field">{{ copy.text }}</p>
+          <button type="button" class="btn btn-accent group mt-8 min-h-12 px-6" @click="home">{{ c.error.home }}<Icon name="arrow-right" class="size-4 transition-transform duration-[var(--dur-base)] group-hover:translate-x-1" /></button>
         </div>
-        <CarImage slug="toyota-corolla-sedan" alt="" eager sizes="(min-width: 768px) 40vw, 90vw" class="-mt-4 mb-4 px-[10%] md:col-span-5 md:my-8 md:mr-6 md:px-0" />
-      </section>
+        <div class="relative md:col-span-6">
+          <div class="absolute inset-[-8%] rounded-full bg-[radial-gradient(circle_at_50%_58%,color-mix(in_srgb,var(--accent)_28%,transparent),transparent_62%)]" aria-hidden="true" />
+          <CarImage slug="toyota-corolla" alt="" eager sizes="(min-width: 768px) 45vw, 90vw" class="relative" />
+        </div>
+      </div>
+    </section>
 
-      <nav :aria-label="c.error.links" class="mt-[clamp(40px,6vw,72px)]">
-        <h2 class="text-step-2">{{ c.error.links }}</h2>
-        <ul class="mt-5 grid border-t border-line sm:grid-cols-2 sm:gap-x-10">
-          <li v-for="l in links" :key="l.to" class="border-b border-line">
-            <NuxtLink :to="l.to" class="group flex min-h-16 items-center justify-between gap-4 py-3">
-              <span>
-                <span class="block font-medium">{{ l.label }}</span>
+    <div class="wrap pt-[clamp(40px,6vw,72px)] pb-[clamp(64px,8vw,112px)]">
+      <nav :aria-label="c.error.links">
+        <h2 class="text-step-2 font-semibold uppercase">{{ c.error.links }}</h2>
+        <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+          <li v-for="l in links" :key="l.to">
+            <NuxtLink :to="l.to" class="group flex min-h-16 items-center gap-4 rounded-[var(--radius-m)] bg-surface p-4 shadow-[var(--shadow-1)] ring-1 ring-line/70 transition-[translate,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-out)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-2)]">
+              <span class="flex size-11 shrink-0 items-center justify-center rounded-[10px] bg-accent-soft text-accent-ink"><Icon :name="l.icon" class="size-6" /></span>
+              <span class="flex-1">
+                <span class="block font-semibold">{{ l.label }}</span>
                 <span class="block text-[0.875rem] text-ink-muted">{{ l.sub }}</span>
               </span>
-              <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent transition-transform duration-[var(--dur-fast)] group-hover:translate-x-0.5" aria-hidden="true">
-                <svg viewBox="0 0 16 16" class="size-3.5" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-ground transition-[background-color,color] duration-[var(--dur-fast)] group-hover:bg-accent group-hover:text-on-accent" aria-hidden="true">
+                <Icon name="arrow-right" class="size-4" />
               </span>
             </NuxtLink>
           </li>

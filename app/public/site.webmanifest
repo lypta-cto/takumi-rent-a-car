@@ -1,12 +1,16 @@
 {
+  "id": "/",
   "name": "Takumi Rent a Car",
   "short_name": "Takumi",
+  "description": "Rent a car Beograd — aerodrom Nikola Tesla i dostava na adresu.",
+  "lang": "sr-Latn-RS",
   "start_url": "/",
+  "scope": "/",
   "display": "browser",
-  "background_color": "#FFFFFF",
-  "theme_color": "#FFFFFF",
+  "background_color": "#16181B",
+  "theme_color": "#16181B",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }

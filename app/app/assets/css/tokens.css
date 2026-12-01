@@ -1,66 +1,67 @@
-/* Takumi v2 — values from ../DESIGN.md */
+/* Takumi v3 — "Asfalt i mesing" (decembar 2026). Values from ../DESIGN.md.
+   Graphite + warm paper + the brass of the client's logo; Barlow (highway-sign grotesk). */
 :root {
-  --ground: #FFFFFF;
-  --surface: #F3F3F2;
-  --ink: #111111;
-  --ink-muted: #62656A;
-  --line: #E4E4E2;
-  --accent: #111111;
-  --on-accent: #FFFFFF;
-  --field: #111111;
-  --on-field: #F3F3F2;
-  --field-2: #1C1D1F;
-  --on-field-2: #F3F3F2;
-  --line-on-field: rgba(255, 255, 255, 0.14);
-  --muted-on-field: #A3A6AB;
-  --field-line: #8C8F94;
-  --on-photo: #FFFFFF;           /* text on photographs */
-  --wash: #000000;               /* photo darkening */          /* form field underline, ≥3:1 */
+  --ground: #F4F2EC;             /* warm paper */
+  --surface: #FFFFFF;            /* cards */
+  --ink: #16181B;
+  --ink-muted: #5B5F66;          /* 5.6:1 on ground */
+  --line: #E2DFD6;
+  --accent: #C9A04A;             /* brass from the logo — fills only, ink text on it */
+  --on-accent: #16181B;
+  --accent-ink: #84631C;         /* brass as text on light grounds, 4.9:1 */
+  --accent-soft: #F1E6CB;        /* icon tiles, highlights */
+  --field: #16181B;              /* graphite sections, footer */
+  --on-field: #F2EFE7;
+  --field-2: #202327;            /* cards on graphite */
+  --on-field-2: #F2EFE7;
+  --line-on-field: rgba(255, 255, 255, 0.10);
+  --muted-on-field: #A2A6AC;
+  --field-line: #8C8F94;         /* form field underline, ≥3:1 */
+  --on-photo: #FFFFFF;
+  --wash: #0B0C0E;
 
   --info: #2F5DA8;
-  --success: #1E7A55;
-  --warning: #7E560C;
+  --success: #2B7A55;
+  --warning: #84631C;
   --danger: #A3352B;
 
-  /* Archivo, one variable family: Expanded (wdth 125) for display, normal width for text.
-     Four instances: Expanded 400 (h1/h2, big figures) · Expanded 500 (prices) · 400 text · 500 UI emphasis. */
-  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --font-text: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Barlow Semi Condensed", "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --font-text: "Barlow", "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-text);
-  --font-stretch-display: 125%;  /* Archivo Expanded: h1, h2 at step-3+, .wide figures */
-  --font-stretch-text: 100%;     /* everything else, incl. step-0..2 headings */
-  --font-weight-display: 400;    /* h1, h2, big numbers */
-  --font-weight-text: 400;       /* body, h3 */
-  --font-weight-strong: 500;     /* card titles, buttons, prices */
-  --tracking-display: -0.012em;  /* Expanded — wide faces need almost no negative tracking */
-  --tracking-title: -0.01em;     /* step-1 / step-2, normal width */
-  --tracking-text: 0em;          /* body and UI */
-  --tracking-caps: 0.06em;       /* label-caps */
-  --leading-display: 1.06;
+  --font-stretch-display: 100%;
+  --font-stretch-text: 100%;
+  --font-weight-display: 700;
+  --font-weight-text: 400;
+  --font-weight-strong: 600;
+  --tracking-display: -0.01em;
+  --tracking-title: -0.005em;
+  --tracking-text: 0em;
+  --tracking-caps: 0.08em;
+  --leading-display: 1.04;
   --leading-title: 1.2;
   --leading-text: 1.55;
-  --step--1: 0.8125rem;                                  /* 13 — UI, meta */
-  --step-0: clamp(0.9375rem, 0.92rem + 0.1vw, 1rem);     /* 15–16 — body */
-  --step-1: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);  /* 17–19 — card title */
-  --step-2: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);    /* 22–28 */
-  --step-3: clamp(1.5rem, 1.2rem + 1.3vw, 2.375rem);     /* 24–38 — section (Expanded) */
-  --step-4: clamp(1.875rem, 1.35rem + 2.4vw, 3.5rem);    /* 30–56 (Expanded) */
-  --step-5: clamp(1.75rem, 0.73rem + 4.19vw, 4.5rem);    /* 28–72 — hero (Expanded; 28 keeps the h1 at two lines on 390) */
+  --step--1: 0.875rem;                                    /* 14 — UI, meta */
+  --step-0: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);     /* 16–17 — body */
+  --step-1: clamp(1.1875rem, 1.1rem + 0.3vw, 1.375rem);   /* 19–22 — card title */
+  --step-2: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);          /* 24–32 */
+  --step-3: clamp(2rem, 1.55rem + 1.8vw, 3.25rem);        /* 32–52 — section */
+  --step-4: clamp(2.5rem, 1.8rem + 2.8vw, 4.5rem);        /* 40–72 */
+  --step-5: clamp(2.875rem, 1.6rem + 5.2vw, 6.5rem);      /* 46–104 — hero */
 
   --gutter: clamp(16px, 3vw, 40px);
-  --section: clamp(80px, 9vw, 136px);
+  --section: clamp(88px, 10vw, 152px);
   --measure: 60ch;
-  --max: 1360px;
+  --max: 1280px;
 
   --radius-s: 10px;
-  --radius-m: 14px;
-  --radius-l: 20px;
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.06);
-  --shadow-2: 0 1px 3px rgba(0, 0, 0, 0.18), 0 24px 48px -28px rgba(0, 0, 0, 0.45);
+  --radius-m: 16px;
+  --radius-l: 22px;
+  --shadow-1: 0 1px 2px rgba(22, 24, 27, 0.06), 0 2px 8px -2px rgba(22, 24, 27, 0.06);
+  --shadow-2: 0 2px 4px rgba(22, 24, 27, 0.06), 0 24px 48px -24px rgba(22, 24, 27, 0.28);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-fast: 160ms;
-  --dur-base: 240ms;
-  --dur-slow: 560ms;
+  --dur-base: 260ms;
+  --dur-slow: 700ms;
 }

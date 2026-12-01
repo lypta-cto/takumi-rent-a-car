@@ -1,7 +1,7 @@
 import type { MaybeRefOrGetter } from 'vue'
 import { withBase } from 'ufo'
 import site from '~~/site.config'
-import { contact } from '~/data/fleet'
+import { contact, fleet } from '~/data/fleet'
 
 /** Absolute URL on the production domain, same shape as the i18n hreflang/canonical links (no trailing slash). */
 export const absoluteUrl = (path: string) => withBase(path, site.url)
@@ -52,7 +52,7 @@ export function businessJsonLd(lang: 'sr' | 'en', description: string) {
     'logo': absoluteUrl('/logo/takumi-badge.jpg'),
     'image': absoluteUrl(site.ogImage),
     'foundingDate': '2016',
-    'brand': ['Toyota', 'Mazda', 'Honda', 'Lexus'].map(name => ({ '@type': 'Brand', name })),
+    'brand': [...new Set(fleet.map(f => f.brand))].map(name => ({ '@type': 'Brand', name })),
     'areaServed': [
       { '@type': 'City', 'name': city },
       { '@type': 'Airport', 'name': lang === 'en' ? 'Belgrade Nikola Tesla Airport' : 'Aerodrom Nikola Tesla Beograd', 'iataCode': 'BEG' },

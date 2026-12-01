@@ -1,16 +1,16 @@
 export default {
-  url: 'https://takumi.rs', // [[potvrditi domen]]
+  // Production origin for canonical/hreflang/og:url/sitemap/JSON-LD (also overrides i18n baseUrl in nuxt.config).
+  // takumi.rs was only an assumption and currently shows a registrar parking page — until the client confirms a
+  // domain and it points at Vercel, canonicals must point where the site actually lives. [[potvrditi domen]]
+  url: 'https://takumi-rent-a-car.vercel.app',
   name: 'Takumi Rent a Car',
   lang: 'sr-Latn',
-  description: 'Rent a car Beograd: Toyota, Mazda, Honda i Lexus mlađi od tri godine, pregledani u 40 tačaka. Dostava na aerodrom Nikola Tesla 0–24 bez doplate.',
+  description: 'Rent a car Beograd: iznajmljivanje automobila po povoljnim cenama, dostava na aerodrom Nikola Tesla i na adresu u Beogradu, podrška 0–24.',
   ogImage: '/og.jpg',
   skipLabel: 'Preskoči na sadržaj',
   fonts: [
-    // Archivo (OFL), one variable file: wdth 100 (text) to 125 (Expanded, display), wght 400–900. latin-ext = č ć š ž đ.
-    // The width axis is only requested through providerOptions (a family-level `variableAxis` would need subset-font).
-    {
-      name: 'Archivo', provider: 'google', weights: ['400 900'], styles: ['normal'], subsets: ['latin', 'latin-ext'],
-      providerOptions: { google: { experimental: { variableAxis: { wdth: [[100, 125]] } } } },
-    },
+    // Barlow (OFL) — grotesk modelled on US highway signs; Semi Condensed for headings. latin-ext = č ć š ž đ.
+    { name: 'Barlow', provider: 'google', weights: [400, 500, 600], styles: ['normal'], subsets: ['latin', 'latin-ext'] },
+    { name: 'Barlow Semi Condensed', provider: 'google', weights: [600, 700], styles: ['normal'], subsets: ['latin', 'latin-ext'] },
   ] as { name: string, provider?: string, weights?: (number | string)[], styles?: ('normal' | 'italic')[], subsets?: string[], providerOptions?: Record<string, unknown> }[],
 }

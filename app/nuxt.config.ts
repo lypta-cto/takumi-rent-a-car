@@ -7,6 +7,13 @@ import { carImage, fleet } from './app/data/fleet'
 const i18nFile = new URL('./i18n/config.json', import.meta.url)
 const i18n = existsSync(i18nFile) ? JSON.parse(readFileSync(i18nFile, 'utf8')) : null
 
+// Faces used above the fold get <link rel="preload">: body Barlow 400 (latin + latin-ext for č ć š ž đ)
+// and the Semi Condensed 700 headline. Everything else loads on demand (font-display: swap).
+const fontPreload: Record<string, { subsets: string[], weights: number[] }> = {
+  'Barlow': { subsets: ['latin', 'latin-ext'], weights: [400] },
+  'Barlow Semi Condensed': { subsets: ['latin'], weights: [700] },
+}
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-10-01',
   devtools: { enabled: false },
@@ -19,7 +26,17 @@ export default defineNuxtConfig({
     'motion-v/nuxt',
     ...(i18n ? ['@nuxtjs/i18n'] : []),
   ],
-  ...(i18n ? { i18n } : {}),
+  ...(i18n
+    ? {
+        i18n: {
+          ...i18n,
+          // one source of truth for the origin (canonical + hreflang must match site.url)
+          baseUrl: site.url,
+          // copy lives in app/content/*.ts, the i18n message files are empty: no runtime message compiler / <i18n-t>
+          bundle: { dropMessageCompiler: true, fullInstall: false },
+        },
+      }
+    : {}),
 
   css: ['~/assets/css/main.css'],
   vite: { plugins: [tailwindcss()] },
@@ -34,24 +51,31 @@ export default defineNuxtConfig({
         { rel: 'icon', href: '/favicon-48.png', type: 'image/png', sizes: '48x48' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
         { rel: 'manifest', href: '/site.webmanifest' },
+        // The header wordmark is the LCP element on most pages (the hero photo is too low-detail to count) — fetch it first.
+        { rel: 'preload', as: 'image', href: '/logo/takumi-wordmark.webp', type: 'image/webp', fetchpriority: 'high' },
       ],
       meta: [
-        { name: 'theme-color', content: '#FFFFFF' }, // = --ground
+        { name: 'theme-color', content: '#16181B' }, // = --field (graphite header/footer)
       ],
     },
   },
 
-  // Photo credits: not a landing page — noindex (follow) and out of the sitemap, in both locales.
   routeRules: {
+    // Photo credits: not a landing page — noindex (follow) and out of the sitemap, in both locales.
     '/fotografije': { robots: 'noindex, follow' },
     '/en/photos': { robots: 'noindex, follow' },
-    '/v2': { robots: 'noindex, follow' },
-    '/en/v2': { robots: 'noindex, follow' },
+    // The /v2 draft of the home page was removed — keep old links working (also in vercel.json).
+    '/v2': { redirect: { to: '/', statusCode: 301 } },
+    '/v2/**': { redirect: { to: '/', statusCode: 301 } },
+    '/en/v2': { redirect: { to: '/en', statusCode: 301 } },
+    '/en/v2/**': { redirect: { to: '/en', statusCode: 301 } },
   },
 
   // Static pages come from the router (with sr/en alternates); car detail pages are listed here with explicit
   // alternates — `_i18nTransform` ignores the custom /en/fleet path from definePageMeta.
   sitemap: {
+    // every URL is known at build time: prerender the XML instead of shipping a runtime generator
+    zeroRuntime: true,
     exclude: ['/fotografije', '/en/photos', '/v2', '/en/v2'],
     urls: fleet.flatMap((car) => {
       const sr = `/flota/${car.slug}`
@@ -69,9 +93,18 @@ export default defineNuxtConfig({
   // Families come from DESIGN.md; @nuxt/fonts downloads and self-hosts them (no Google Fonts hotlink).
   fonts: {
     // global: emit @font-face even though the family is only referenced through a CSS variable
-    families: site.fonts.map(f => ({ global: true, ...f })),
+    families: site.fonts.map(f => ({ global: true, ...f, ...(fontPreload[f.name] ? { preload: fontPreload[f.name] } : {}) })),
     defaults: { weights: [400], styles: ['normal'] },
   },
 
-  image: { quality: 80, format: ['avif', 'webp'] },
+  image: {
+    quality: 80,
+    format: ['avif', 'webp'],
+    // On Vercel @nuxt/image switches to the `vercel` provider, which only serves widths listed in `screens`
+    // (others are rounded up). CarImage asks for 400/800/1200/1600 — list them so srcset descriptors match.
+    screens: { 'sm': 640, 'md': 768, 'lg': 1024, 'xl': 1280, '2xl': 1536, 'w400': 400, 'w800': 800, 'w1200': 1200, 'w1600': 1600 },
+    // $img() ignores the global `quality`; provider defaults apply to every call (Vercel otherwise uses q=100).
+    vercel: { modifiers: { quality: 80 }, minimumCacheTTL: 60 * 60 * 24 },
+    ipx: { modifiers: { quality: 80 } },
+  },
 })

@@ -11,14 +11,16 @@ const credits = creditsJson as Credit[]
 </script>
 
 <template>
-  <div class="wrap pt-[clamp(32px,5vw,64px)]">
-    <SectionHead :title="c.credits.title" :text="c.credits.text" level="h1" />
-    <ul class="mt-10 border-t border-line">
-      <li v-for="cr in credits" :key="cr.file" class="grid gap-1 border-b border-line py-4 text-[0.9375rem] md:grid-cols-[1fr_1.4fr_auto] md:gap-6">
-        <span class="text-ink-muted">{{ cr.file }}</span>
-        <span><a :href="cr.sourceUrl" target="_blank" rel="noopener" class="link-u">{{ cr.title || cr.file }}</a><span class="text-ink-muted"> · {{ cr.author }}</span></span>
-        <span><a v-if="cr.licenseUrl" :href="cr.licenseUrl" target="_blank" rel="noopener" class="link-u">{{ cr.license }}</a><template v-else>{{ cr.license }}</template><span v-if="cr.modified" class="text-ink-muted"> · {{ c.credits.modified }}</span></span>
-      </li>
-    </ul>
+  <div class="pb-[clamp(64px,8vw,112px)]">
+    <PageHero eyebrow="Wikimedia Commons" :title="c.credits.title" :text="c.credits.text" :crumb="c.credits.title" />
+    <div class="wrap pt-[clamp(32px,5vw,56px)]">
+      <ul class="overflow-hidden rounded-[var(--radius-l)] bg-surface shadow-[var(--shadow-1)] ring-1 ring-line/70">
+        <li v-for="cr in credits" :key="cr.file" class="grid gap-1 border-t border-line px-5 py-4 text-[0.9375rem] first:border-0 sm:px-6 md:grid-cols-[1fr_1.4fr_auto] md:gap-6">
+          <span class="min-w-0 break-words text-ink-muted">{{ cr.file }}</span>
+          <span class="min-w-0 break-words"><a :href="cr.sourceUrl" target="_blank" rel="noopener" class="link-u font-medium">{{ cr.title || cr.file }}</a><span class="text-ink-muted"> · {{ cr.author }}</span></span>
+          <span><a v-if="cr.licenseUrl" :href="cr.licenseUrl" target="_blank" rel="noopener" class="link-u text-accent-ink">{{ cr.license }}</a><template v-else>{{ cr.license }}</template><span v-if="cr.modified" class="text-ink-muted"> · {{ c.credits.modified }}</span></span>
+        </li>
+      </ul>
+    </div>
   </div>
 </template>
