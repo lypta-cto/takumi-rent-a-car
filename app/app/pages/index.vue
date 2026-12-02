@@ -28,7 +28,7 @@ const openFaq = ref<number | null>(0)
       </div>
       <div class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,color-mix(in_srgb,var(--wash)_88%,transparent)_0%,color-mix(in_srgb,var(--wash)_62%,transparent)_36%,color-mix(in_srgb,var(--wash)_30%,transparent)_70%,color-mix(in_srgb,var(--wash)_20%,transparent)_100%)] max-md:bg-[linear-gradient(0deg,color-mix(in_srgb,var(--wash)_94%,transparent)_0%,color-mix(in_srgb,var(--wash)_72%,transparent)_50%,color-mix(in_srgb,var(--wash)_20%,transparent)_100%)]" aria-hidden="true" />
       <div class="wrap w-full pb-8 pt-32 sm:pb-10">
-        <p class="hero-in inline-flex items-center gap-2.5 rounded-full bg-on-photo/10 py-1.5 pl-2 pr-4 text-[0.8125rem] font-medium tracking-[0.02em] ring-1 ring-on-photo/15 backdrop-blur-md" style="--d: 80ms">
+        <p class="hero-in inline-flex items-center gap-2.5 rounded-full bg-wash/55 py-1.5 pl-2 pr-4 text-[0.8125rem] font-medium tracking-[0.02em] ring-1 ring-on-photo/15" style="--d: 80ms">
           <span class="flex gap-[3px]" aria-hidden="true"><span v-for="i in 3" :key="i" class="h-3 w-[3px] skew-x-[-18deg] rounded-[1px] bg-accent" /></span>
           {{ c.home.eyebrow }}
         </p>
@@ -38,12 +38,12 @@ const openFaq = ref<number | null>(0)
           <NuxtLink :to="lp('flota')" class="btn btn-accent group min-h-12 px-6 text-[1rem]">
             <Icon name="car" class="size-5" />{{ c.home.cta }}<Icon name="arrow-right" class="size-4 transition-transform duration-[var(--dur-base)] group-hover:translate-x-1" />
           </NuxtLink>
-          <a href="#kalkulator" class="btn min-h-12 bg-on-photo/10 px-6 text-[1rem] ring-1 ring-on-photo/25 backdrop-blur-md hover:bg-on-photo/20">
+          <a href="#kalkulator" class="btn min-h-12 bg-wash/50 px-6 text-[1rem] ring-1 ring-on-photo/25 hover:bg-wash/70">
             <Icon name="currency-eur" class="size-5 text-accent" />{{ c.pricing.title }}
           </a>
         </div>
         <ul id="hero-end" class="mt-12 grid gap-2 sm:grid-cols-3 lg:mx-auto lg:max-w-[880px]">
-          <li v-for="(ch, i) in c.home.chips" :key="ch.title" class="hero-in flex items-center gap-3 rounded-[var(--radius-s)] bg-wash/45 p-3 ring-1 ring-on-photo/12 backdrop-blur-md" :style="{ '--d': `${480 + i * 90}ms` }">
+          <li v-for="(ch, i) in c.home.chips" :key="ch.title" class="hero-in flex items-center gap-3 rounded-[var(--radius-s)] bg-wash/65 p-3 ring-1 ring-on-photo/12" :style="{ '--d': `${480 + i * 90}ms` }">
             <span class="flex size-10 shrink-0 items-center justify-center rounded-[8px] bg-accent/20 text-accent"><Icon :name="ic(ch.icon)" class="size-5" /></span>
             <span class="leading-tight"><span class="block text-[0.9375rem] font-semibold">{{ ch.title }}</span><span class="text-[0.8125rem] text-on-photo/70">{{ ch.text }}</span></span>
           </li>
@@ -199,7 +199,8 @@ const openFaq = ref<number | null>(0)
 @media (prefers-reduced-motion: no-preference) {
   .hero-in { animation: hero-rise 900ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
   /* Ken Burns: slow drift + zoom on the still photo, back and forth */
-  .hero-media { animation: ken-burns 18s var(--ease-in-out) infinite alternate; transform-origin: 70% 62%; will-change: transform; }
+  /* no backdrop-blur on anything over the hero: re-blurring the moving photo every frame made it stutter */
+  .hero-media { animation: ken-burns 9s ease-in-out infinite alternate; transform-origin: 70% 62%; will-change: transform; }
   .band-track { animation: band 38s linear infinite; }
   .band:hover .band-track { animation-play-state: paused; }
   .steps-hidden .step { opacity: 0; transform: translateY(18px); }
