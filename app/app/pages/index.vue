@@ -199,7 +199,7 @@ const openFaq = ref<number | null>(0)
 @media (prefers-reduced-motion: no-preference) {
   .hero-in { animation: hero-rise 900ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
   /* Ken Burns: slow drift + zoom on the still photo, back and forth */
-  .hero-media { animation: ken-burns 24s var(--ease-in-out) infinite alternate; transform-origin: 70% 62%; }
+  .hero-media { animation: ken-burns 18s var(--ease-in-out) infinite alternate; transform-origin: 70% 62%; will-change: transform; }
   .band-track { animation: band 38s linear infinite; }
   .band:hover .band-track { animation-play-state: paused; }
   .steps-hidden .step { opacity: 0; transform: translateY(18px); }
@@ -212,6 +212,7 @@ const openFaq = ref<number | null>(0)
   .why-car-hidden { transform: translateX(28%); opacity: 0; }
 }
 @keyframes hero-rise { from { opacity: 0; transform: translateY(22px); } }
-@keyframes ken-burns { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.08) translate3d(-1.5%, -0.8%, 0); } }
+/* zooms toward the car and drifts the way it drives (right and down); the zoom always covers the drift */
+@keyframes ken-burns { from { transform: scale(1.02) translate3d(0, 0, 0); } to { transform: scale(1.1) translate3d(1.6%, 0.9%, 0); } }
 @keyframes band { to { transform: translateX(-50%); } }
 </style>
