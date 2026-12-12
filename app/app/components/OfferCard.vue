@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Car } from '~/data/fleet'
 // Car card (reference: class tag, photo, name, price per day, spec chips, full-width button).
-// Hover: card lifts, the car rolls a few px forward, the button turns brass.
+// Hover: card lifts, the photo zooms in slightly, the button turns brass.
 const props = defineProps<{ car: Car }>()
 const { c, lp, lang, className, eur } = useSite()
 const to = computed(() => lp({ name: 'flota-slug', params: { slug: props.car.slug } }))
@@ -15,13 +15,11 @@ const specs = computed(() => [
 
 <template>
   <article class="offer group relative flex h-full flex-col rounded-[var(--radius-m)] bg-surface p-3 shadow-[var(--shadow-1)] ring-1 ring-line/70 transition-[translate,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-out)] hover:-translate-y-1 hover:shadow-[var(--shadow-2)]">
-    <div class="relative overflow-hidden rounded-[calc(var(--radius-m)-6px)] bg-[radial-gradient(120%_80%_at_50%_100%,var(--accent-soft),var(--ground)_70%)]">
-      <div class="flex items-center justify-between p-3">
+    <div class="relative overflow-hidden rounded-[calc(var(--radius-m)-6px)]">
+      <CarImage :slug="car.slug" :alt="name" sizes="(min-width: 1280px) 320px, (min-width: 768px) 45vw, 90vw" class="car transition-[scale] duration-[600ms] ease-[var(--ease-out)]" />
+      <div class="absolute inset-x-0 top-0 flex items-center justify-between p-3">
         <span class="rounded-full bg-surface/90 px-2.5 py-1 text-[0.75rem] font-semibold">{{ className(car.class) }}</span>
-        <span class="tnum text-[0.8125rem] font-medium text-ink-muted">{{ car.year }}</span>
-      </div>
-      <div class="px-3 pb-4 pt-1">
-        <CarImage :slug="car.slug" :alt="name" sizes="(min-width: 1280px) 300px, (min-width: 768px) 45vw, 90vw" class="car transition-[translate,scale] duration-[600ms] ease-[var(--ease-out)]" />
+        <span class="tnum rounded-full bg-surface/90 px-2.5 py-1 text-[0.75rem] font-medium">{{ car.year }}</span>
       </div>
     </div>
     <div class="flex flex-1 flex-col px-2 pb-1 pt-4">
@@ -53,7 +51,7 @@ const specs = computed(() => [
 
 <style scoped>
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .offer:hover :deep(.car) { translate: -10px 0; scale: 1.04; }
+  .offer:hover :deep(.car) { scale: 1.05; }
 }
 .offer:has(a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
 </style>

@@ -30,6 +30,8 @@ export const tierIndex = (days: number) => Math.max(0, tiers.findIndex(t => days
 export const deposit = 200
 
 export const carImage = (slug: string) => `/images/cars/${slug}.webp`
+/** Real photo of the model in a street setting (3:2, plates blurred) — used wherever the car is the offer. */
+export const carPhoto = (slug: string) => `/images/cars/photos/${slug}.webp`
 
 const auto = { sr: 'automatski', en: 'automatic' }
 const manual = { sr: 'manuelni', en: 'manual' }

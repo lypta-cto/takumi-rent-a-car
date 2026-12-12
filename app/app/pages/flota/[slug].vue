@@ -111,9 +111,8 @@ onBeforeUnmount(() => {
             </div>
           </div>
           <div class="relative -order-1 lg:order-none lg:col-span-7">
-            <div class="absolute inset-[-6%] rounded-full bg-[radial-gradient(circle_at_50%_58%,color-mix(in_srgb,var(--accent)_30%,transparent),transparent_62%)]" aria-hidden="true" />
             <div class="stage-car relative">
-              <CarImage :slug="car.slug" :alt="name" eager sizes="(min-width: 1024px) 55vw, 95vw" />
+              <CarImage :slug="car.slug" :alt="name" eager sizes="(min-width: 1024px) 55vw, 95vw" class="overflow-hidden rounded-[var(--radius-l)] shadow-[var(--shadow-2)]" />
             </div>
           </div>
         </div>
@@ -175,7 +174,7 @@ onBeforeUnmount(() => {
             <h2 class="mt-3 text-step-3 ">{{ c.car.inquire }}</h2>
             <p class="mt-3 max-w-[40ch] text-ink-muted">{{ c.contact.formText }}</p>
             <div class="mt-7 flex items-center gap-4 rounded-[var(--radius-m)] bg-[radial-gradient(120%_80%_at_50%_100%,var(--accent-soft),var(--ground)_70%)] p-3 pr-5">
-              <CarImage :slug="car.slug" alt="" sizes="120px" class="w-24 shrink-0 sm:w-28" />
+              <CarImage :slug="car.slug" alt="" sizes="120px" class="w-24 shrink-0 overflow-hidden rounded-[8px] sm:w-28" />
               <div class="min-w-0">
                 <p class="truncate font-semibold">{{ name }}</p>
                 <p class="text-[0.8125rem] text-ink-muted tnum"><template v-if="from">{{ c.home.from }} {{ eur(from) }} {{ c.home.perDay }}</template><template v-else>{{ c.pricing.onRequestShort }}</template></p>
@@ -221,8 +220,8 @@ onBeforeUnmount(() => {
 <style scoped>
 @media (prefers-reduced-motion: no-preference) {
   .page-in { animation: page-rise 800ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
-  .stage-car { animation: car-in 1100ms var(--ease-out) both; }
+  .stage-car { animation: car-in 800ms var(--ease-out) both; }
 }
 @keyframes page-rise { from { opacity: 0; transform: translateY(16px); } }
-@keyframes car-in { from { opacity: 0; transform: translateX(18%); } }
+@keyframes car-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
 </style>

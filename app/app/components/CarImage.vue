@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { carImage } from '~/data/fleet'
+import { carImage, carPhoto } from '~/data/fleet'
 
-// Cut-out car on transparent canvas (1600×900). Falls back to a labelled outline until the photo exists.
-const props = withDefaults(defineProps<{ slug: string, alt: string, eager?: boolean, sizes?: string }>(), { eager: false, sizes: '(min-width: 1024px) 25vw, 90vw' })
-// Responsive variants through @nuxt/image (IPX): a 175px phone thumbnail no longer downloads the 1600px file.
+// Default: photo of the car in a street setting (3:2, cover — the parent rounds and clips it).
+// `cutout`: the car alone on a transparent canvas (1600×900), for decorative spots. Falls back to an outline.
+const props = withDefaults(defineProps<{ slug: string, alt: string, eager?: boolean, sizes?: string, cutout?: boolean }>(), { eager: false, sizes: '(min-width: 1024px) 25vw, 90vw', cutout: false })
+// Responsive variants through @nuxt/image (IPX): a 175px phone thumbnail no longer downloads the full file.
 const $img = useImage()
-const widths = [400, 800, 1200, 1600]
-const src = computed(() => $img(carImage(props.slug), { width: 800, format: 'webp' }))
-const srcset = computed(() => widths.map(w => `${$img(carImage(props.slug), { width: w, format: 'webp' })} ${w}w`).join(', '))
+const file = computed(() => (props.cutout ? carImage(props.slug) : carPhoto(props.slug)))
+const widths = computed(() => (props.cutout ? [400, 800, 1200, 1600] : [400, 800, 1200, 1500]))
+const src = computed(() => $img(file.value, { width: 800, format: 'webp' }))
+const srcset = computed(() => widths.value.map(w => `${$img(file.value, { width: w, format: 'webp' })} ${w}w`).join(', '))
 const failed = ref(false)
 const img = ref<HTMLImageElement>()
 // The error event can fire before hydration attaches @error — check once mounted.
@@ -15,7 +17,7 @@ onMounted(() => { if (img.value?.complete && !img.value.naturalWidth) failed.val
 </script>
 
 <template>
-  <div class="relative aspect-[16/9]">
+  <div class="relative" :class="props.cutout ? 'aspect-[16/9]' : 'aspect-[3/2] bg-ground'">
     <img
       v-if="!failed"
       ref="img"
@@ -23,10 +25,12 @@ onMounted(() => { if (img.value?.complete && !img.value.naturalWidth) failed.val
       :srcset="srcset"
       :sizes="props.sizes"
       :alt="props.alt"
-      width="1600" height="900"
+      :width="props.cutout ? 1600 : 1500"
+      :height="props.cutout ? 900 : 1000"
       :loading="props.eager ? 'eager' : 'lazy'"
       decoding="async"
-      class="absolute inset-0 size-full object-contain"
+      class="absolute inset-0 size-full"
+      :class="props.cutout ? 'object-contain' : 'object-cover'"
       @error="failed = true"
     >
     <svg v-else class="absolute inset-[8%] text-ink-muted" viewBox="0 0 600 220" fill="none" role="img" :aria-label="props.alt">

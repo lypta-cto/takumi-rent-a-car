@@ -53,7 +53,7 @@ const ruleIcons: IconName[] = ['steering-wheel', 'clipboard-text', 'gas-pump', '
               <tr v-for="f in fleet" :key="f.slug" class="group border-b border-line last:border-0">
                 <th scope="row" class="py-2.5 pl-3 pr-2 font-normal min-[360px]:px-4 sm:px-6">
                   <NuxtLink :to="lp({ name: 'flota-slug', params: { slug: f.slug } })" class="flex items-center gap-2.5 min-[360px]:gap-3 sm:gap-4">
-                    <CarImage :slug="f.slug" alt="" sizes="96px" class="w-12 shrink-0 transition-transform duration-[var(--dur-base)] ease-[var(--ease-out)] group-hover:-translate-x-1 min-[360px]:w-16 sm:w-24" />
+                    <CarImage :slug="f.slug" alt="" sizes="96px" class="w-12 shrink-0 overflow-hidden rounded-[6px] transition-transform duration-[var(--dur-base)] ease-[var(--ease-out)] group-hover:-translate-x-1 min-[360px]:w-16 sm:w-24" />
                     <span class="leading-tight"><span class="block font-semibold group-hover:text-accent-ink">{{ f.brand }} {{ f.model }}</span><span class="text-[0.8125rem] capitalize text-ink-muted">{{ f.year }} · {{ f.transmission[lang] }}</span></span>
                   </NuxtLink>
                 </th>

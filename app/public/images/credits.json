@@ -160,5 +160,76 @@
     "licenseUrl": "https://unsplash.com/license",
     "sourceUrl": "https://unsplash.com/photos/black-volkswagen-sedan-on-road-P4qO1QTnBXs",
     "modified": "licence plate blurred, slightly toned down, extended to the left with a blurred copy for text space, resized"
+  },
+  {
+    "file": "cars/photos/toyota-aygo-x.webp",
+    "title": "Toyota Aygo X 1X7A5861.jpg",
+    "author": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Aygo_X_1X7A5861.jpg",
+    "modified": "dealer plate text blurred, resized"
+  },
+  {
+    "file": "cars/photos/kia-rio.webp",
+    "title": "Kia Rio 1.2 (2022)",
+    "author": "Charles from Port Chester, New York",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kia_Rio_1.2_(2022)_(53047615484).jpg",
+    "modified": "licence plates blurred, cropped, resized"
+  },
+  {
+    "file": "cars/photos/peugeot-207.webp",
+    "title": "Peugeot 207 Facelift front 20100402.jpg",
+    "author": "M 93",
+    "license": "Free for any use with attribution (M 93)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_207_Facelift_front_20100402.jpg",
+    "modified": "dealer plate strip blurred, cropped, resized"
+  },
+  {
+    "file": "cars/photos/toyota-corolla.webp",
+    "title": "Toyota Corolla (E210) sedan IMG 0378.jpg",
+    "author": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Corolla_(E210)_sedan_IMG_0378.jpg",
+    "modified": "cropped, resized"
+  },
+  {
+    "file": "cars/photos/toyota-prius.webp",
+    "title": "Toyota Prius XW50 Blizzard Pearl (1).jpg",
+    "author": "Damian B Oh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Prius_XW50_Blizzard_Pearl_(1).jpg",
+    "modified": "licence plate blurred, cropped, resized"
+  },
+  {
+    "file": "cars/photos/citroen-c3-aircross.webp",
+    "title": "Citroën C3 Aircross Hybrid 145 Max (III) – f 19052026.jpg",
+    "author": "M 93",
+    "license": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_C3_Aircross_Hybrid_145_Max_(III)_%E2%80%93_f_19052026.jpg",
+    "modified": "licence plate blurred, extended top and bottom (mirrored edges), resized"
+  },
+  {
+    "file": "cars/photos/vw-passat-variant.webp",
+    "title": "VW Passat Variant (B8, Facelift) – f 25042026.jpg",
+    "author": "M 93",
+    "license": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:VW_Passat_Variant_(B8,_Facelift)_%E2%80%93_f_25042026.jpg",
+    "modified": "licence plate blurred, extended top and bottom with blurred edge rows, resized"
+  },
+  {
+    "file": "cars/photos/bmw-3-touring.webp",
+    "title": "White BMW station wagon parked outdoors under a blue sky",
+    "author": "Zion C",
+    "license": "Unsplash License (free for commercial use)",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceUrl": "https://unsplash.com/photos/seJotJAYY9s",
+    "modified": "licence plate blurred, cropped, resized"
   }
 ]

@@ -39,7 +39,7 @@ const home = () => clearError({ redirect: lp('index') })
         </div>
         <div class="relative md:col-span-6">
           <div class="absolute inset-[-8%] rounded-full bg-[radial-gradient(circle_at_50%_58%,color-mix(in_srgb,var(--accent)_28%,transparent),transparent_62%)]" aria-hidden="true" />
-          <CarImage slug="toyota-corolla" alt="" eager sizes="(min-width: 768px) 45vw, 90vw" class="relative" />
+          <CarImage slug="toyota-corolla" alt="" cutout eager sizes="(min-width: 768px) 45vw, 90vw" class="relative" />
         </div>
       </div>
     </section>

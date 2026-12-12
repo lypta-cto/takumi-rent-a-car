@@ -119,7 +119,7 @@ const openFaq = ref<number | null>(0)
           <div class="relative aspect-square rounded-[var(--radius-l)] bg-field-2 ring-1 ring-line-on-field">
             <div class="absolute inset-0 rounded-[var(--radius-l)] bg-[radial-gradient(circle_at_50%_60%,color-mix(in_srgb,var(--accent)_26%,transparent),transparent_62%)]" aria-hidden="true" />
             <div class="why-car absolute inset-x-[-4%] top-[26%]" :class="{ 'why-car-hidden': whyHidden }">
-              <CarImage slug="vw-passat-variant" alt="" sizes="(min-width: 1024px) 40vw, 90vw" />
+              <CarImage slug="vw-passat-variant" alt="" cutout sizes="(min-width: 1024px) 40vw, 90vw" />
             </div>
           </div>
           <div class="absolute bottom-[6%] right-0 flex items-center gap-3 rounded-[var(--radius-m)] bg-surface p-4 pr-5 text-ink shadow-[var(--shadow-2)] sm:right-[-4%]">

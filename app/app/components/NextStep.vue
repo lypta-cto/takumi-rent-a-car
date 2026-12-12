@@ -21,7 +21,7 @@ const { c, lp, waLink } = useSite()
       </div>
     </div>
     <div class="relative px-[8%] pb-6 md:col-span-5 md:px-0 md:py-8 md:pr-8">
-      <CarImage :slug="props.slug" alt="" sizes="(min-width: 768px) 40vw, 90vw" />
+      <CarImage :slug="props.slug" alt="" sizes="(min-width: 768px) 40vw, 90vw" class="overflow-hidden rounded-[var(--radius-m)]" />
     </div>
   </div>
 </template>
